@@ -1,5 +1,39 @@
-package symbole.java;
+package model.symbole;
 
-public class Symbole {
-    
+import view.tortue.Tortue;
+import model.Contexte;
+/**
+ 
+ * Une interface pour représenter les symboles 
+ * @author Amen ATTIOGBE, Université de Caen Normandie, France
+ */
+
+public interface Symbole 
+{
+    /**
+	 * Pour pouvoir interpréter le mouvement de notre Tortue
+	 */
+    void interpreter(Tortue tortue);
+
+
+    /**
+     * Appliquer les règles de production du L-System.
+     */
+    void developper(Contexte contexte);
+
+    /**
+	 * Retourne le texte comme un String
+	 * 
+	 * @return Un texte
+	 */
+    String obtenirTexte();
+
+
+    /**
+	 * Retourne si notre règle est terminal ou pas
+	 * 
+	 * @return Vrai ou Faux
+	 */
+    boolean estTerminal();
+
 }
