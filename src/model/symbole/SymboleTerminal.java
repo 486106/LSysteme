@@ -1,5 +1,99 @@
-package symbole.java;
+package model.symbole;
 
-public class SymboleTerminal {
+
+import model.Contexte;
+import view.tortue.Tortue;
+import model.regle.Regle;
+
+/**
+
+ * Une classe pour :
+ * Implémenter Symbole
+
+ * Représenter les symboles finaux (F, +, -…)
+ * @author Amen ATTIOGBE, Université de Caen Normandie, France
+ */
+
+
+public class SymboleTerminal implements Symbole 
+{
     
+    private char lettre;
+
+    public SymboleTerminal(char lettre)
+    {
+        this.lettre = lettre;
+    }    
+
+
+    public char getLettre()
+    {
+        return this.lettre;
+    }
+    /**
+	 * Pour pouvoir interpréter le mouvement de notre Tortue
+	 * Soit il avance F
+     * Soit il tourne à gauche -
+     * Soit il tourne à droite +
+     * On sauvegarde l'état de la tortue [
+     * On restaure l'état de la tortue ]
+	 * @param Une tortue graphique
+	 */
+    public void interpreter(Tortue tortue) 
+    {
+        switch (lettre) 
+        {
+            case 'F':
+                tortue.avancer();
+                break;
+
+            case '+':
+                tortue.tournerDroite();
+                break;
+
+            case '-':
+                tortue.tournerGauche();
+                break;
+
+            case '[':
+                tortue.sauvegarderEtat();
+                break;
+
+            case ']':
+                tortue.restaurerEtat();
+                break;
+
+            default:
+           
+                break;
+       }
+    }
+
+    /**
+	 * Pour pouvoir applique les règles du L-System pour produire une nouvelle séquence de symboles.
+     * Si le symbole est terminal on le retourne
+     * Sinon on cherche la règle du contexte
+     * Si cette règle n'est pas nulle, on retourne la séquence produite par la règle
+     * Sinon on retourne le symbole lui-meme
+	 * @param Une tortue graphique
+	 */
+    @Override
+    public Sequence developper(Contexte contexte) 
+    {
+        Sequence sequence = new Sequence();
+        sequence.add(this);
+        return sequence;
+    }
+
+    @Override
+    public boolean estTerminal() {
+        return true;
+    }
+
+    @Override
+    public String obtenirTexte() {
+        return String.valueOf(lettre);
+    }
+
+
 }
