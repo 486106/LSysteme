@@ -52,7 +52,7 @@ public class FabriquesSymboles
             créer un nouveau SymboleTerminal
             l’ajouter au cache
             retourner ce symbole
-
+     *  @return un SymboleTerminal
      */
     
     public SymboleTerminal obtenirTerminal(char c)
@@ -77,6 +77,7 @@ public class FabriquesSymboles
      *         l’ajouter à la Sequence
      * Retourner la Sequence
      * La méthode charAt() de la classe de String Java renvoie le caractère à l'index spécifié d'une chaîne
+     * @return une sequence
      */
     public Sequence creerSequenceDepuisTexte(String texte)
     {

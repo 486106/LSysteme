@@ -75,7 +75,8 @@ public class SymboleTerminal implements Symbole
      * Sinon on cherche la règle du contexte
      * Si cette règle n'est pas nulle, on retourne la séquence produite par la règle
      * Sinon on retourne le symbole lui-meme
-	 * @param Une tortue graphique
+	 * @param Un contexte
+     * @return Une sequence
 	 */
     @Override
     public Sequence developper(Contexte contexte) 
