@@ -19,14 +19,14 @@ public interface Symbole
     /**
      * Appliquer les règles de production du L-System.
      */
-    void developper(Contexte contexte);
+    Symbole developper(Contexte contexte);
 
     /**
 	 * Retourne le texte comme un String
 	 * 
 	 * @return Un texte
 	 */
-    String obtenirTexte();
+    String toString();
 
 
     /**

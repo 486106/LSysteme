@@ -52,7 +52,7 @@ public class Contexte
      */
     public Symbole obtenirSymboleCourant()
     {
-        if(position<symboles.size)
+        if(position < symboles.size())
         {
             return symboles.get(position);
         }else{
@@ -78,14 +78,9 @@ public class Contexte
      * @param un caractère
      * @return une règle
      */
-    public Regle obtenirRegle(char c)
+    public List<Regle> obtenirRegle(char c)
     {
-        List<Regle> liste = regles.get(c);
-        if(liste == null || liste.isEmpty())
-        {
-            return null;
-        }else{
-                return liste.get(0);  // la première règle applicable
-        }
+        return regles.get(c);
+        
     }
 }

@@ -1,6 +1,6 @@
 package model.symbole;
 
-
+import java.util.*;
 import model.Contexte;
 import view.tortue.Tortue;
 import model.regle.Regle;
@@ -79,12 +79,24 @@ public class SymboleTerminal implements Symbole
      * @return Une sequence
 	 */
     @Override
-    public Sequence developper(Contexte contexte) 
-    {
-        Sequence sequence = new Sequence();
-        sequence.add(this);
-        return sequence;
+    public Symbole developper(Contexte contexte) {
+        // Cherche si on a une règle pour cette lettre
+        List<Regle> regles = contexte.obtenirRegle(lettre);
+        
+        if (regles != null && !regles.isEmpty()) {
+            // Parcourt les règles pour trouver celle qui correspond
+            for (Regle regle : regles) {
+                if (regle.correspond(this, contexte)) {
+                    // Applique la première règle qui correspond
+                    return regle.appliquer(this, contexte);
+                }
+            }
+        }
+        
+        // Pas de règle, retourne le symbole tel quel
+        return this;
     }
+
 
     @Override
     public boolean estTerminal() {
@@ -92,7 +104,7 @@ public class SymboleTerminal implements Symbole
     }
 
     @Override
-    public String obtenirTexte() {
+    public String toString() {
         return String.valueOf(lettre);
     }
 

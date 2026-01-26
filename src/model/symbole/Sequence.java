@@ -73,24 +73,43 @@ public class Sequence implements Symbole
      * @return une sequence
      */
     @Override
-    public Sequence developper(Contexte contexte) 
-    {
+       public Symbole developper(Contexte contexte) {
         Sequence nouveau = new Sequence();
-        for(Symbole symbole : enfants)
-        {
-            Sequence resultat = symbole.developper(contexte);
-            for (Symbole s : resultat.getEnfants()) 
-            {
-                nouveau.add(s);
-            }   
+        for(Symbole symbole : enfants) {
+            // Développe chaque enfant - retourne un Symbole (peut être Sequence ou SymboleTerminal)
+            Symbole resultat = symbole.developper(contexte);
+            
+            // CORRECTION ICI : resultat est un Symbole, pas forcément une Sequence
+            // On vérifie le type et on agit en conséquence
+            if (resultat instanceof Sequence) {
+                // Si c'est une Sequence, on ajoute tous ses enfants
+                for (Symbole s : ((Sequence) resultat).getEnfants()) {
+                    nouveau.add(s);
+                }
+            } else {
+                // Si c'est un SymboleTerminal, on l'ajoute directement
+                nouveau.add(resultat);
+            }
         }
         return nouveau;
     }
+
 
     @Override
     public boolean estTerminal() 
     {
         return false;
     }
+
+    /** Retourne la concaténation des textes de tous les symboles */
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (Symbole symbole : enfants) {
+            sb.append(symbole.toString());
+        }
+        return sb.toString();
+    }
+
     
 }
