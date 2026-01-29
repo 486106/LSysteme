@@ -70,7 +70,7 @@ public class Sequence implements Symbole
      * Chaque symbole retourne une Sequence
      * ajouter tous les symboles de cette Sequence dans la nouvelle
      * @param un contexte
-     * @return une sequence
+     * @return un symbole
      */
     @Override
        public Symbole developper(Contexte contexte) {

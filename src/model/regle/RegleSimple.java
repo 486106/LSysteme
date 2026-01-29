@@ -6,7 +6,7 @@ import model.symbole.SymboleTerminal;
 
 /**
  * Règle simple (déterministe).
- * Remplace toujours un symbole par la même production.
+ * Remplace toujours un symbole par la même RegleTemporaireproduction.
  * Exemple: A → F[+A][-A]
  */
 public class RegleSimple implements Regle {

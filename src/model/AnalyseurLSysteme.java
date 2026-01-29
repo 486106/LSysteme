@@ -73,39 +73,51 @@ public class AnalyseurLSysteme {
      * Analyse une ligne de règle.
      * Formats: F:F[+F][-F] ou F:F[+F][-F]:60
      */
-    private void analyserLigneRegle(String ligne, Map<Character, List<RegleTemporaire>> reglesParSymbole) {
-        // Sépare par :
-        String[] parties = ligne.split(":");
-        if (parties.length < 2) return;
-        
-        char predecesseur = parties[0].trim().charAt(0);
-        String reste = parties[1].trim();
-        
-        // Vérifie s'il y a un pourcentage à la fin
-        int dernierSeparateur = reste.lastIndexOf(':');
-        double probabilite = 100.0; // Valeur par défaut
-        
-        if (dernierSeparateur != -1) {
-            // Format avec pourcentage: F[+F][-F]:60
-            try {
-                probabilite = Double.parseDouble(reste.substring(dernierSeparateur + 1).trim());
-                reste = reste.substring(0, dernierSeparateur).trim();
-            } catch (NumberFormatException e) {
-                // Pas un nombre, on garde 100%
-            }
+ private void analyserLigneRegle(String ligne, Map<Character, List<RegleTemporaire>> reglesParSymbole)
+ {
+
+    //  Trouver le premier :
+    int premierDeuxPoints = ligne.indexOf(':');
+    if (premierDeuxPoints == -1) return;
+
+    // Prédécesseur
+    char predecesseur = ligne.substring(0, premierDeuxPoints).trim().charAt(0);
+
+    // Reste après le premier :
+    String reste = ligne.substring(premierDeuxPoints + 1).trim();
+
+    //  Chercher une probabilité (dernier :)
+    double probabilite = 100.0;
+    int dernierDeuxPoints = reste.lastIndexOf(':');
+
+    String productionTexte;
+
+    if (dernierDeuxPoints != -1) {
+        // Il y a une probabilité
+        productionTexte = reste.substring(0, dernierDeuxPoints).trim();
+        String probaTexte = reste.substring(dernierDeuxPoints + 1).trim();
+
+        try {
+            probabilite = Double.parseDouble(probaTexte);
+        } catch (NumberFormatException e) {
+            probabilite = 100.0;
         }
-        
-        // Crée la production
-        Symbole production = fabrique.creerSequenceDepuisTexte(reste);
-        
-        // Stocke temporairement
-        RegleTemporaire info = new RegleTemporaire(predecesseur, production, probabilite);
-        
-        if (!reglesParSymbole.containsKey(predecesseur)) {
-            reglesParSymbole.put(predecesseur, new ArrayList<>());
-        }
-        reglesParSymbole.get(predecesseur).add(info);
+    } else {
+        // Pas de probabilité
+        productionTexte = reste;
     }
+
+    //  Créer la production
+    Symbole production = fabrique.creerSequenceDepuisTexte(productionTexte);
+
+    //  Stocker temporairement
+    RegleTemporaire info = new RegleTemporaire(predecesseur, production, probabilite);
+
+    reglesParSymbole
+        .computeIfAbsent(predecesseur, k -> new ArrayList<>())
+        .add(info);
+}
+
     
     /**
      * Traite les règles groupées par symbole.

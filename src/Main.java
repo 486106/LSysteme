@@ -9,27 +9,53 @@ import java.util.*;
 public class Main {
 
     public static void main(String[] args) {
-
-        // 1️⃣ Fabrique
+     /* 
+        //  Fabrique
         FabriquesSymboles fabrique = FabriquesSymboles.getInstance();
 
-        // 2️⃣ Axiome : F
-        Symbole axiom = fabrique.creerSequenceDepuisTexte("F");
+        //  Axiome : F
+        Symbole axiom = fabrique.creerSequenceDepuisTexte("X");
 
-        // 3️⃣ Création du L-System
+        //  Création du L-System
         LSysteme lsysteme = new LSysteme("Test", axiom, 90);
 
-        // 4️⃣ Règle : F -> F+F
-        Sequence successeur = fabrique.creerSequenceDepuisTexte("FX+[F-F]+F");
-        RegleSimple regleF = new RegleSimple('F', successeur);
+        //  Règle : F -> F+F
+        Sequence successeur = fabrique.creerSequenceDepuisTexte("FXF");
+        RegleSimple regleF = new RegleSimple('X', successeur);
 
         lsysteme.ajouterRegle(regleF);
 
-        // 5️⃣ Génération
-        Symbole resultat = lsysteme.generer(3);
+        //  Génération
+        Symbole resultat = lsysteme.generer(2);
 
-        // 6️⃣ Affichage
+        //  Affichage
         System.out.println("Résultat final :");
         System.out.println(resultat);
+
+    */
+   try {
+            //  Créer l’analyseur
+            AnalyseurLSysteme analyseur = new AnalyseurLSysteme();
+
+            //  Charger le fichier .lsys
+            LSysteme systeme = analyseur.analyserFichier(
+                "src/test/exemples/arbre_stochastique.lsys"
+            );
+
+            //  Générer le L-system (ex: 4 itérations)
+            int iterations = 4;
+            Symbole resultat = systeme.generer(iterations);
+
+            //  Afficher la séquence finale
+            System.out.println("=== L-System : " + systeme.getNom() + " ===");
+            System.out.println("Itérations : " + iterations);
+            System.out.println("Résultat final :");
+            System.out.println(resultat);
+
+        } catch (Exception e) {
+            System.err.println("Erreur lors du chargement du L-system :");
+            e.printStackTrace();
+        }
+   
     }
 }

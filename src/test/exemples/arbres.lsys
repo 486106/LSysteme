@@ -1,0 +1,8 @@
+# Arbre fractal simple (L-System déterministe)
+
+name: ArbreSimple
+axiom: X
+angle: 25
+
+X:F[+X][-X]FX:100
+F:FF
