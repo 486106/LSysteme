@@ -1,0 +1,20 @@
+package systemlindenmeyer.view.tortue;
+
+public interface Tortue {
+
+    // Mouvement
+    void avancer();
+    void tournerDroite();
+    void tournerGauche();
+
+    // Gestion de pile
+    void sauvegarderEtat();
+    void restaurerEtat();
+
+    // Paramètres
+    void setAngleRotation(double angle);
+    void setLongueurPas(double longueur);
+
+    // Réinitialisation
+    void reset();
+}
