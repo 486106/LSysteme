@@ -1,8 +1,6 @@
 package systemlindenmeyer.view.affichage;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.*;
 
 import javafx.application.Application;
@@ -142,11 +140,12 @@ panneauControle.getChargerFichier().setOnAction(e -> {
             panneauControle.getFichierCharge().setStyle("-fx-text-fill: green;");
             
             // Dessiner automatiquement
+            boolean mode3D = panneauControle.getChoix3D().isSelected();
             controleur.dessiner(
                 panneauControle.getAxiom().getText(),
                 Double.parseDouble(panneauControle.getAngle().getText()),
                 panneauControle.getIterations().getValue(),
-                panneauControle.getRegles().getRegles()
+                panneauControle.getRegles().getRegles(),mode3D
             );
             
         } catch (Exception ex) {
