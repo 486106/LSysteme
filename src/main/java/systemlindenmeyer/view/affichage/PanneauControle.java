@@ -11,6 +11,9 @@ public class PanneauControle {
     private final Spinner<Integer> iterations;
     private final PanneauRegles panneauRegles;
     private final Button dessiner, effacer;
+///pour le parser
+    private final Button chargerFichier;
+    private final Label fichierCharge;
 
     public PanneauControle() {
 
@@ -33,6 +36,14 @@ public class PanneauControle {
 
         dessiner.setPrefSize(180, 38);
         effacer.setPrefSize(180, 38);
+
+
+        chargerFichier = new Button("Charger fichier .lsys");
+        fichierCharge = new Label("Aucun fichier chargé");
+        fichierCharge.setStyle("-fx-text-fill: gray;");
+        
+        chargerFichier.setPrefSize(180, 38);
+        chargerFichier.setId("btnCharger");
     }
 
     private Label titre(String t) {
@@ -46,7 +57,7 @@ public class PanneauControle {
                 titre("Axiome"), axiom,
                 titre("Angle"), angle,
                 titre("Itérations"), iterations,
-                titre("Règles"), panneauRegles.getVue(),
+                titre("Règles"), panneauRegles.getVue(),chargerFichier,fichierCharge,   
                 new VBox(10, dessiner, effacer)
         );
         root.setPadding(new Insets(15));
@@ -60,6 +71,10 @@ public class PanneauControle {
     public PanneauRegles getRegles() { return panneauRegles; }
     public Button getDessiner() { return dessiner; }
     public Button getEffacer() { return effacer; }
+
+
+    public Button getChargerFichier() { return chargerFichier; }
+    public Label getFichierCharge() { return fichierCharge; }
 
     public void reset() {
         axiom.clear();

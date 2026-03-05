@@ -56,3 +56,56 @@
     -fx-border-width: 1;
     -fx-border-radius: 3;
 }
+
+
+
+
+
+.rule-field, .percent-field {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 5;
+}
+
+.percent-field {
+    -fx-background-color: #f0f0f0;
+}
+
+.delete-rule-button {
+    -fx-background-color: #ff4444;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-min-width: 25px;
+    -fx-min-height: 25px;
+}
+
+.delete-rule-button:hover {
+    -fx-background-color: #ff0000;
+}
+
+.add-rule-button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 8 15;
+}
+
+.add-rule-button:hover {
+    -fx-background-color: #45a049;
+}
+
+
+
+
+#btnCharger {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+}
+
+#btnCharger:hover {
+    -fx-background-color: #1976D2;
+}

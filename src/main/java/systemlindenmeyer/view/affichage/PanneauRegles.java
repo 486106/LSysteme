@@ -31,50 +31,73 @@ public class PanneauRegles {
         ajouterLigne(false);
         root.getChildren().addAll(liste, ajouter);
     }
+   
+   private void ajouterLigne(boolean supprimable) {
+    TextField r = new TextField();
+    r.setPromptText("F : FF");
+    r.setPrefWidth(180);
+    r.getStyleClass().add("rule-field");
 
-    private void ajouterLigne(boolean supprimable) {
-        TextField r = new TextField();
-        r.setPromptText("F : FF");
-        r.setPrefWidth(180);
-        r.getStyleClass().add("rule-field");
-
-        TextField p = new TextField();
-        p.setPromptText("%");
-        p.setPrefWidth(50);
-        p.getStyleClass().add("percent-field");
-
-        HBox ligne = new HBox(5, r, p);
-
-        if (supprimable) {
-            Button x = new Button("✕");
-            x.getStyleClass().add("delete-rule-button");
-            x.setOnAction(e -> liste.getChildren().remove(ligne));
-            ligne.getChildren().add(x);
-        }
-
-        liste.getChildren().add(ligne);
+    TextField p = new TextField();
+    p.setPromptText("%");
+    p.setPrefWidth(50);
+    p.getStyleClass().add("percent-field");
+    
+    // Si c'est la première ligne et non supprimable, préremplir avec 100
+    if (!supprimable) {
+        p.setText("100");
     }
 
+    HBox ligne = new HBox(5, r, p);
+
+    if (supprimable) {
+        Button x = new Button("✕");
+        x.getStyleClass().add("delete-rule-button");
+        x.setOnAction(e -> liste.getChildren().remove(ligne));
+        ligne.getChildren().add(x);
+    }
+
+    liste.getChildren().add(ligne);
+}
     public VBox getVue() { return root; }
-
+ 
     public List<RegleUI> getRegles() {
-        List<RegleUI> res = new ArrayList<>();
-        double somme = 0;
+    List<RegleUI> res = new ArrayList<>();
+    double somme = 0;
 
-        for (var n : liste.getChildren()) {
-            HBox l = (HBox) n;
-            double v = Double.parseDouble(((TextField) l.getChildren().get(1)).getText());
-            somme += v;
-            res.add(new RegleUI(
-                    ((TextField) l.getChildren().get(0)).getText(), v));
+    for (var n : liste.getChildren()) {
+        HBox l = (HBox) n;
+        
+        // Récupérer la règle
+        String regleTexte = ((TextField) l.getChildren().get(0)).getText();
+        
+        // Récupérer le pourcentage
+        TextField champPourcent = (TextField) l.getChildren().get(1);
+        String pourcentTexte = champPourcent.getText();
+        
+        double pourcentage;
+        
+        // Si le champ pourcentage est vide, mettre 100
+        if (pourcentTexte == null || pourcentTexte.trim().isEmpty()) {
+            pourcentage = 100.0;
+            champPourcent.setText("100"); // Pour afficher 100
+        } else {
+            pourcentage = Double.parseDouble(pourcentTexte);
         }
-
-        if (Math.abs(somme - 100) > 0.01)
-            throw new IllegalArgumentException("Somme ≠ 100%");
-
-        return res;
+        
+        somme += pourcentage;
+        res.add(new RegleUI(regleTexte, pourcentage));
     }
 
+    // Vérifier la somme seulement s'il y a plusieurs règles
+    if (res.size() > 1 && Math.abs(somme - 100) > 0.01) {
+        throw new IllegalArgumentException(
+            "La somme des pourcentages doit être 100% (actuelle: " + somme + "%)"
+        );
+    }
+    
+    return res;
+}
     public void clearAll() {
         liste.getChildren().clear();
         ajouterLigne(false);
