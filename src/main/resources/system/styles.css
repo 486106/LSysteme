@@ -43,7 +43,12 @@
     -fx-font-weight: bold;
     -fx-background-radius: 10;
 }
-
+#btnReset{
+    -fx-background-color: #B0BEC5;
+    -fx-text-fill: #263238;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
 .example-button {
     -fx-background-color: #A3CEF1;
     -fx-font-weight: bold;

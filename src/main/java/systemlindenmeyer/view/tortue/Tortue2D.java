@@ -13,7 +13,7 @@ public class Tortue2D implements Tortue {
     private double angleRotation = 25;
 
     private final GraphicsContext gc;
-    private final Stack<EtatTortue> pile = new Stack<>();
+    private final Stack<EtatTortue2D> pile = new Stack<>();
 
     public Tortue2D(GraphicsContext gc, double startX, double startY) {
         this.gc = gc;
@@ -36,15 +36,20 @@ public class Tortue2D implements Tortue {
     @Override public void tournerGauche() { direction -= angleRotation; }
 
     @Override public void sauvegarderEtat() {
-        pile.push(new EtatTortue(x, y, direction));
+        pile.push(new EtatTortue2D(x, y, direction));
     }
 
     @Override public void restaurerEtat() {
         if (!pile.isEmpty()) {
-            var e = pile.pop();
+            EtatTortue2D e = pile.pop();
             x = e.getX(); y = e.getY(); direction = e.getDirection();
         }
     }
+    @Override
+    public void monter() {}
+
+    @Override
+    public void descendre() {}
 
     @Override public void setAngleRotation(double a) { angleRotation = a; }
     @Override public void setLongueurPas(double l) { pas = l; }

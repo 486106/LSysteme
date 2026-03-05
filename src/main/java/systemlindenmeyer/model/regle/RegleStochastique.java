@@ -47,19 +47,7 @@ public class RegleStochastique implements Regle {
         if (!(symbole instanceof SymboleTerminal)) return false;
         char lettre = ((SymboleTerminal) symbole).getLettre();
 
-       
-        if (lettre != predecesseur) return false;
-
-        double tirage = Math.random();
-        double cumulative = 0.0;
-
-        for (OptionRegle option : options) {
-            cumulative += option.probabilite;
-            if (tirage <= cumulative) {
-                return true; 
-            }
-        }
-        return false; 
+       return lettre == predecesseur;
     }
 
     @Override

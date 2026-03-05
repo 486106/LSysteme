@@ -1,16 +1,15 @@
 package systemlindenmeyer.view.tortue;
 
-public class EtatTortue 
+public abstract class EtatTortue 
 {
     private double x;
     private double y;
     private double direction;
 
-    public EtatTortue(double x, double y, double direction)
+    public EtatTortue(double x, double y)
     {
         this.x = x;
         this.y = y;
-        this.direction = direction;
     }
 
     public double getX()
@@ -21,8 +20,5 @@ public class EtatTortue
     {
         return this.y;
     }
-    public double getDirection()
-    {
-        return this.direction;
-    }
+    
 }
