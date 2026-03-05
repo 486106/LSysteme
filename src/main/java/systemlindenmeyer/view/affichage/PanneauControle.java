@@ -1,8 +1,14 @@
 package systemlindenmeyer.view.affichage;
 
 import javafx.geometry.Insets;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 public class PanneauControle {
 
@@ -10,17 +16,14 @@ public class PanneauControle {
     private final TextField angle;
     private final Spinner<Integer> iterations;
     private final PanneauRegles panneauRegles;
-<<<<<<< HEAD
-    private final Button dessiner, effacer;
+
 ///pour le parser
     private final Button chargerFichier;
     private final Label fichierCharge;
 
-=======
     private final Button dessiner, effacer,resetZoom;
     private final RadioButton choix2D,choix3D,modeJour, modeNuit;
     private final String fontStyle = "-fx-font-size: 12px; -fx-font-style: italic; -fx-font-weight: bold;";
->>>>>>> 6ad8d3615de412ee23c561d94e955ae5b08c3895
     public PanneauControle() {
 
         axiom = new TextField();
@@ -84,15 +87,12 @@ public class PanneauControle {
                 titre("Axiome"), axiom,
                 titre("Angle"), angle,
                 titre("Itérations"), iterations,
-<<<<<<< HEAD
                 titre("Règles"), panneauRegles.getVue(),chargerFichier,fichierCharge,   
-                new VBox(10, dessiner, effacer)
-=======
-                titre("Règles"), panneauRegles.getVue(),
+                new VBox(10, dessiner, effacer),
                 ligneMode(),
                 ligneLumiere(),
                 new VBox(10, dessiner, effacer, resetZoom)
->>>>>>> 6ad8d3615de412ee23c561d94e955ae5b08c3895
+
         );
         root.setPadding(new Insets(15));
         root.getStyleClass().add("control-panel");
@@ -107,17 +107,14 @@ public class PanneauControle {
     public PanneauRegles getRegles() { return panneauRegles; }
     public Button getDessiner() { return dessiner; }
     public Button getEffacer() { return effacer; }
-<<<<<<< HEAD
 
 
     public Button getChargerFichier() { return chargerFichier; }
     public Label getFichierCharge() { return fichierCharge; }
 
-=======
     public Button getResetZoom() { return resetZoom; }
     public RadioButton getChoix2D() { return choix2D; }
     public RadioButton getChoix3D() { return choix3D; }
->>>>>>> 6ad8d3615de412ee23c561d94e955ae5b08c3895
     public void reset() {
         axiom.clear();
         angle.clear();
