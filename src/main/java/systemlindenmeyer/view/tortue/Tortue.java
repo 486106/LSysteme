@@ -14,7 +14,8 @@ public interface Tortue {
     // Paramètres
     void setAngleRotation(double angle);
     void setLongueurPas(double longueur);
-
+     void monter();
+    void descendre();
     // Réinitialisation
     void reset();
 }

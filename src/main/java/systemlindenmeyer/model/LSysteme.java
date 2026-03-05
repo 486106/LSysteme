@@ -25,40 +25,51 @@ public class LSysteme {
     /**
      * Méthode de génération - APPELLE-LA "generer()" dans Main.java
      */
-    public Symbole generer(int iterations) {
-        if (iterations < 0) {
-            throw new IllegalArgumentException("Le nombre d'itérations doit être >= 0");
-        }
-        
-        Symbole courant = axiom;
-        
-        for (int i = 0; i < iterations; i++) {
-            List<Symbole> symbolesList = new ArrayList<>();
-            if (courant instanceof Sequence) {
-                symbolesList.addAll(((Sequence) courant).getEnfants());
-            } else {
-                symbolesList.add(courant);
-            }
-
-            List<Symbole> resultats = new ArrayList<>();
-            for (Symbole symbole : symbolesList) {
-                List<Symbole> tempList = new ArrayList<>();
-                tempList.add(symbole);
-                Contexte contexte = new Contexte(tempList, regles);
-                
-                Symbole developpe = symbole.developper(contexte);
-                
-                if (developpe instanceof Sequence) {
-                    resultats.addAll(((Sequence) developpe).getEnfants());
-                } else {
-                    resultats.add(developpe);
-                }
-            }
-            
-            courant = new Sequence(resultats);
-        }
-        return courant;
+public Symbole generer(int iterations) {
+    if (iterations < 0) {
+        throw new IllegalArgumentException("Le nombre d'itérations doit être >= 0");
     }
+    
+    final long TEMPS_MAX = 1500; 
+   
+    final int MAX_SYMBOLS = 1_000_000;
+
+    long debut = System.currentTimeMillis();
+    Symbole courant = axiom;
+
+    for (int i = 0; i < iterations; i++) {
+        
+        if (System.currentTimeMillis() - debut > TEMPS_MAX) {
+            throw new IllegalArgumentException("Calcul trop long (itérations trop grandes)");
+        }
+        List<Symbole> symbolesList = new ArrayList<>();
+        if (courant instanceof Sequence) {
+            symbolesList.addAll(((Sequence) courant).getEnfants());
+        } else {
+            symbolesList.add(courant);
+        }
+        if (symbolesList.size() > MAX_SYMBOLS) {
+            throw new IllegalArgumentException("Trop de symboles générés");
+        }
+        List<Symbole> resultats = new ArrayList<>();
+        for (Symbole symbole : symbolesList) {
+            List<Symbole> tempList = new ArrayList<>();
+            tempList.add(symbole);
+            Contexte contexte = new Contexte(tempList, regles);
+
+            Symbole developpe = symbole.developper(contexte);
+
+            if (developpe instanceof Sequence) {
+                resultats.addAll(((Sequence) developpe).getEnfants());
+            } else {
+                resultats.add(developpe);
+            }
+           
+        }
+        courant = new Sequence(resultats);
+    }
+    return courant;
+}
     
     public void interpreter(Tortue tortue, int iterations) {
         Symbole aInterpreter = generer(iterations);

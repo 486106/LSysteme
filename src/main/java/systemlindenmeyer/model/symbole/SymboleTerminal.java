@@ -55,6 +55,13 @@ public class SymboleTerminal implements Symbole
                 tortue.tournerGauche();
                 break;
 
+            case '&':
+                tortue.descendre();
+                break;
+            case '^':
+                tortue.monter();
+                break;
+
             case '[':
                 tortue.sauvegarderEtat();
                 break;
