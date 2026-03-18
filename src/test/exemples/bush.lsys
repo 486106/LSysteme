@@ -2,4 +2,4 @@ name: Buisson
 axiom: F
 angle: 25.7
 
-F:FF+[+F-F-F]-[-F+F+F]
+F : FF+[+F-F-F]-[-F+F+F] : 100

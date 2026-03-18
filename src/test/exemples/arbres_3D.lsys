@@ -2,6 +2,4 @@ name: Etoile3D
 axiom: F
 angle: 90.0
 
-# On avance, on monte de 90°, on avance... 
-# Ça doit dessiner un carré debout
-F:F^F^F^F
+F : F^F^F^F : 100
