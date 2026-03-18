@@ -1,0 +1,5 @@
+name: Sapin3D
+axiom: F
+angle: 20.0
+
+F:F[&+F][&--F][&++F]

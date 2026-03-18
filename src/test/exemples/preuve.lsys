@@ -1,0 +1,6 @@
+name: ArbreStochastique
+axiom: X
+angle: 22.5
+
+X : F-[[X]+X]+F[+FX]-X : 100
+

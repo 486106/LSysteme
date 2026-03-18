@@ -1,0 +1,9 @@
+name: BigStochasticTree
+axiom: X
+angle: 22.5
+
+X : F[+X][-X]FX : 40
+X : F[+X]FX : 30
+X : F[-X]FX : 30
+
+F : FF

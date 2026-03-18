@@ -1,0 +1,8 @@
+# Exemple d'arbre stochastique pour test
+name: ArbreStochastique
+axiom: F
+angle: 25.0
+
+F : F[+F]F[-F]F : 33.0
+F : F[+F]F : 33.0
+F : F[-F]F : 34.0
