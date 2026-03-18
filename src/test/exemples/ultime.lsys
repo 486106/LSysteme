@@ -1,0 +1,5 @@
+name: ArbreVolume
+axiom: F
+angle: 22.5
+
+F:FF- [&F] ++ [&F] -- [&F]

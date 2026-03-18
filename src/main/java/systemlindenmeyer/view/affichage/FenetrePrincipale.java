@@ -118,7 +118,7 @@ public class FenetrePrincipale extends Application {
 
 
         // Dans start(), après avoir créé le contrôleur
-panneauControle.getChargerFichier().setOnAction(e -> {
+    panneauControle.getChargerFichier().setOnAction(e -> {
     FileChooser fileChooser = new FileChooser();
     fileChooser.setTitle("Charger un L-système");
     fileChooser.getExtensionFilters().add(
@@ -159,32 +159,40 @@ panneauControle.getChargerFichier().setOnAction(e -> {
     }
     private void mettreAJourInterfaceDepuisSysteme(LSysteme systeme) {
     // Axiome
-    panneauControle.getAxiom().setText(systeme.getAxiom().toString());
+        panneauControle.getAxiom().setText(systeme.getAxiom().toString());
     
     // Angle
-    panneauControle.getAngle().setText(String.valueOf(systeme.getAngle()));
+        panneauControle.getAngle().setText(String.valueOf(systeme.getAngle()));
     
     // Itérations (valeur par défaut)
-    panneauControle.getIterations().getValueFactory().setValue(4);
+        panneauControle.getIterations().getValueFactory().setValue(4);
     
     // Règles
-    List<String> reglesTexte = new ArrayList<>();
-    Map<Character, List<Regle>> reglesMap = systeme.getRegles();
+        List<String> reglesTexte = new ArrayList<>();
+        Map<Character, List<Regle>> reglesMap = systeme.getRegles();
     
-    for (Map.Entry<Character, List<Regle>> entry : reglesMap.entrySet()) {
-        for (Regle r : entry.getValue()) {
-            if (r instanceof RegleSimple) {
-                reglesTexte.add(r.getPredecesseur() + " : " + r.getSuccesseur());
-            } else if (r instanceof RegleStochastique) {
+        for (Map.Entry<Character, List<Regle>> entry : reglesMap.entrySet()) {
+            for (Regle r : entry.getValue()) {
+                if (r instanceof RegleSimple) {
+                    reglesTexte.add(r.getPredecesseur() + " : " + r.getSuccesseur());
+                } else if (r instanceof RegleStochastique) {
                 // Format spécial pour stochastique
-                RegleStochastique rs = (RegleStochastique) r;
+                    RegleStochastique rs = (RegleStochastique) r;
                 // TODO: extraire le format texte
+                    for (RegleStochastique.OptionRegle opt : rs.getOptions()) {
+                    // On multiplie par 100 car ton analyseur attend des pourcentages
+                        String ligne = String.format("%c:%s:%.1f", 
+                                    rs.getPredecesseur(), 
+                                    opt.getProduction().toString(), 
+                                    opt.getProbabilite() * 100);
+                        reglesTexte.add(ligne);
+                    }
+                }
             }
         }
-    }
     
-    panneauControle.getRegles().chargerRegles(reglesTexte);
-}
+        panneauControle.getRegles().chargerRegles(reglesTexte);
+    }
     public static void main(String[] args) {
         launch();
     }

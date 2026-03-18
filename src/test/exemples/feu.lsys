@@ -1,0 +1,6 @@
+name: DragonCurve
+axiom: FX
+angle: 90.0
+
+X:X+YF+
+Y:-FX-Y

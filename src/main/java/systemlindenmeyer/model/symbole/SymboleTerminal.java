@@ -46,6 +46,9 @@ public class SymboleTerminal implements Symbole
             case 'F':
                 tortue.avancer();
                 break;
+            case 'f':
+                tortue.avancerSansTracer();
+                break;
 
             case '+':
                 tortue.tournerDroite();
@@ -71,9 +74,6 @@ public class SymboleTerminal implements Symbole
                 break;
 
             default:
-                if (lettre >= 'A' && lettre <= 'Z') {
-                    tortue.avancer();
-                }
                 break;
         }
     }

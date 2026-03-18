@@ -202,6 +202,18 @@ public class ControleurPrincipal {
             minY = Math.min(minY, y);
             maxY = Math.max(maxY, y);
         }
+        @Override
+        public void avancerSansTracer() {
+            double rad = Math.toRadians(direction);
+
+            x += pas * Math.cos(rad);
+            y += pas * Math.sin(rad);
+
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x);
+            minY = Math.min(minY, y);
+            maxY = Math.max(maxY, y);
+        }
 
         @Override public void tournerDroite() { direction += angle; }
         @Override public void tournerGauche() { direction -= angle; }
@@ -253,6 +265,24 @@ public class ControleurPrincipal {
 
         @Override
         public void avancer() {
+
+            double yawRad = Math.toRadians(yaw);
+            double pitchRad = Math.toRadians(pitch);
+
+            x += pas * Math.cos(pitchRad) * Math.cos(yawRad);
+            y += pas * Math.cos(pitchRad) * Math.sin(yawRad);
+            z += pas * Math.sin(pitchRad);
+
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x);
+            minY = Math.min(minY, y);
+            maxY = Math.max(maxY, y);
+            minZ = Math.min(minZ, z);
+            maxZ = Math.max(maxZ, z);
+        }
+
+        @Override
+        public void avancerSansTracer() {
 
             double yawRad = Math.toRadians(yaw);
             double pitchRad = Math.toRadians(pitch);

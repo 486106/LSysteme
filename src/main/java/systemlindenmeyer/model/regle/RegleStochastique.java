@@ -24,7 +24,9 @@ public class RegleStochastique implements Regle {
         }
     }
 
-    
+    public List<OptionRegle> getOptions() {
+        return new ArrayList<>(options); // On retourne une copie pour protéger l'encapsulation
+    }
     public void ajouterOption(Symbole production, double probabilite) {
         if (production == null) {
             throw new IllegalArgumentException("La production ne peut pas être null");

@@ -32,6 +32,18 @@ public class Tortue2D implements Tortue {
         x = nx; y = ny;
     }
 
+    @Override
+    public void avancerSansTracer()
+    {
+        double r = Math.toRadians(direction);
+        double nx = x + pas * Math.cos(r);
+        double ny = y + pas * Math.sin(r);
+        x = nx;
+        y = ny;
+    }
+
+    
+
     @Override public void tournerDroite() { direction += angleRotation; }
     @Override public void tournerGauche() { direction -= angleRotation; }
 

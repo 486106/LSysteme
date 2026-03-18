@@ -4,6 +4,7 @@ public interface Tortue {
 
     // Mouvement
     void avancer();
+    void avancerSansTracer();
     void tournerDroite();
     void tournerGauche();
 

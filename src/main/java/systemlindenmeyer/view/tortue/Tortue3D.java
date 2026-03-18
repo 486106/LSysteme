@@ -73,6 +73,21 @@ public class Tortue3D implements Tortue {
         z = newZ;
     }
 
+    @Override
+    public void avancerSansTracer() {
+
+        double yawRad = Math.toRadians(this.yaw);
+        double pitchRad = Math.toRadians(this.pitch);
+
+        double newX = x + pas * Math.cos(pitchRad) * Math.cos(yawRad);
+        double newY = y + pas * Math.cos(pitchRad) * Math.sin(yawRad);
+        double newZ = z + pas * Math.sin(pitchRad);
+
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+
     private void ajouterFeuillage(double x, double y, double z) {
 
         Cylinder feuille = new Cylinder(0.9, 7);
