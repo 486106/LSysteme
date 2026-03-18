@@ -17,7 +17,7 @@ public class PanneauExemples {
         conteneur.setPadding(new Insets(10));
         conteneur.setAlignment(Pos.CENTER);
 
-        for (int i = 1; i <= 5; i++) {
+        for (int i = 1; i <= 6; i++) {
             int index = i;
             Button btn = new Button("Exemple " + i);
             btn.getStyleClass().add("example-button");
@@ -86,7 +86,9 @@ public class PanneauExemples {
                             "F : FF"
                     )
             );
+            case 5 -> new Exemple("FX",90,6,List.of("X : X+YF+","Y : -FX-Y"));
 
+            case 6 -> new Exemple("F-G-G",120,6,List.of("F : F-G+F+G-F","G : GG"));
             default -> new Exemple(
                     "X",
                     22.5,

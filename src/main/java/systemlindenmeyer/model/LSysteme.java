@@ -30,17 +30,18 @@ public Symbole generer(int iterations) {
         throw new IllegalArgumentException("Le nombre d'itérations doit être >= 0");
     }
     
-    final long TEMPS_MAX = 1500; 
+    long debut = System.currentTimeMillis();
+
+    final long TEMPS_MAX = 3000; 
    
     final int MAX_SYMBOLS = 1_000_000;
 
-    long debut = System.currentTimeMillis();
     Symbole courant = axiom;
 
     for (int i = 0; i < iterations; i++) {
         
         if (System.currentTimeMillis() - debut > TEMPS_MAX) {
-            throw new IllegalArgumentException("Calcul trop long (itérations trop grandes)");
+            throw new RuntimeException("Calcul trop long (itérations trop grandes)");
         }
         List<Symbole> symbolesList = new ArrayList<>();
         if (courant instanceof Sequence) {
@@ -49,7 +50,7 @@ public Symbole generer(int iterations) {
             symbolesList.add(courant);
         }
         if (symbolesList.size() > MAX_SYMBOLS) {
-            throw new IllegalArgumentException("Trop de symboles générés");
+            throw new RuntimeException("Trop de symboles pour la mémoire vive . ");
         }
         List<Symbole> resultats = new ArrayList<>();
         for (Symbole symbole : symbolesList) {
