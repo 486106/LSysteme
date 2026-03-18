@@ -6,16 +6,18 @@ public interface Tortue {
     void avancer();
     void tournerDroite();
     void tournerGauche();
-
+    void roulerDroite();
+    void roulerGauche();
+    void monter();
+    void descendre();
+    void demiTour();
     // Gestion de pile
     void sauvegarderEtat();
     void restaurerEtat();
-
     // Paramètres
     void setAngleRotation(double angle);
     void setLongueurPas(double longueur);
-     void monter();
-    void descendre();
+
     // Réinitialisation
     void reset();
 }
