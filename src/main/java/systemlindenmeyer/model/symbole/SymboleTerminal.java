@@ -43,6 +43,7 @@ public class SymboleTerminal implements Symbole
     {
         switch (lettre)
         {
+
             case 'F':
                 tortue.avancer();
                 break;
@@ -57,14 +58,24 @@ public class SymboleTerminal implements Symbole
             case '-':
                 tortue.tournerGauche();
                 break;
-
+            //pitch vers le bas
             case '&':
                 tortue.descendre();
                 break;
+            //pitch vers le haut
             case '^':
                 tortue.monter();
                 break;
-
+            case '\\':
+                tortue.roulerGauche();
+                break;
+            //pitch vers le haut
+            case '/':
+                tortue.roulerDroite();
+                break;
+            case '|':
+                tortue.demiTour();
+                break;
             case '[':
                 tortue.sauvegarderEtat();
                 break;
@@ -73,7 +84,11 @@ public class SymboleTerminal implements Symbole
                 tortue.restaurerEtat();
                 break;
 
+
             default:
+                if (lettre >= 'A' && lettre <= 'Z') {
+                    tortue.avancer();
+                }
                 break;
         }
     }

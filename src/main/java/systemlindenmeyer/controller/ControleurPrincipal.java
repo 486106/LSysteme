@@ -33,6 +33,9 @@ public class ControleurPrincipal {
         this.visualiser3D = visualiser3D;
     }
 
+    // ===========================
+    // MÉTHODE PRINCIPALE
+    // ===========================
     public void dessiner(String axiomeTexte,
                          double angle,
                          int iterations,
@@ -49,6 +52,9 @@ public class ControleurPrincipal {
         }
     }
 
+    // ===========================
+    // CONSTRUCTION SYSTEME
+    // ===========================
     private LSysteme construireSysteme(String axiomeTexte,
                                        double angle,
                                        List<PanneauRegles.RegleUI> reglesUI) {
@@ -95,6 +101,9 @@ public class ControleurPrincipal {
         return systeme;
     }
 
+    // ===========================
+    // VERSION 2D STABLE
+    // ===========================
     private void dessiner2D(Symbole resultat, double angle) {
 
         GraphicsContext gc = canvas2D.getGraphicsContext2D();
@@ -131,6 +140,9 @@ public class ControleurPrincipal {
         resultat.interpreter(tortue);
     }
 
+    // ===========================
+    // VERSION 3D PROPRE
+    // ===========================
     private void dessiner3D(Symbole resultat, double angle) {
 
         visualiser3D.clear();
@@ -139,6 +151,7 @@ public class ControleurPrincipal {
 
         double pasBase = 10.0;
 
+        // ---------- 1️⃣ MESURE ----------
         BoundingTortue3D tortueMesure =
                 new BoundingTortue3D(0, 0, 0, pasBase, angle);
 
@@ -154,8 +167,9 @@ public class ControleurPrincipal {
 
         double tailleMax = Math.max(Math.max(largeur, hauteur), profondeur);
 
-        double scale = 400 / tailleMax;
+        double scale = 400 / tailleMax; // limite 3D stable
 
+        // ---------- 2️⃣ DESSIN ----------
         Tortue3D tortue = new Tortue3D(groupe);
 
         tortue.setAngleRotation(angle);
@@ -163,11 +177,16 @@ public class ControleurPrincipal {
 
         resultat.interpreter(tortue);
 
+        // ---------- 3️⃣ CENTRAGE ----------
         groupe.setTranslateX(0);
+        //agroupe.setTranslateY(200);
         groupe.setTranslateY(0);
         groupe.setTranslateZ(0);
     }
 
+    // ===========================
+    // TORTUE DE MESURE (2D)
+    // ===========================
     private static class BoundingTortue implements Tortue {
 
         double x, y, direction;
@@ -232,8 +251,14 @@ public class ControleurPrincipal {
                 direction = e.getDirection();
             }
         }
+        @Override
+        public void demiTour() {}
+        /* @Override
+         public void feuille() {}*/
         @Override public void monter() {}
         @Override public void descendre() {}
+        @Override public void roulerDroite() {}
+        @Override public void roulerGauche() {}
         @Override public void setAngleRotation(double angle) { this.angle = angle; }
         @Override public void setLongueurPas(double longueur) { this.pas = longueur; }
         @Override public void reset() { pile.clear(); }
@@ -241,13 +266,16 @@ public class ControleurPrincipal {
     private static class BoundingTortue3D implements Tortue {
 
         double x, y, z;
-        double yaw = -90;
-        double pitch = 0;
+
+        double[] H = {0, -1, 0};
+        double[] L = {-1, 0, 0};
+        double[] U = {0, 0, 1};
+
         double pas, angle;
 
         double minX, maxX, minY, maxY, minZ, maxZ;
 
-        Stack<double[]> pile = new Stack<>();
+        Stack<double[][]> pile = new Stack<>();
 
         BoundingTortue3D(double x, double y, double z,
                          double pas, double angle) {
@@ -255,6 +283,7 @@ public class ControleurPrincipal {
             this.x = x;
             this.y = y;
             this.z = z;
+
             this.pas = pas;
             this.angle = angle;
 
@@ -266,64 +295,164 @@ public class ControleurPrincipal {
         @Override
         public void avancer() {
 
-            double yawRad = Math.toRadians(yaw);
-            double pitchRad = Math.toRadians(pitch);
-
-            x += pas * Math.cos(pitchRad) * Math.cos(yawRad);
-            y += pas * Math.cos(pitchRad) * Math.sin(yawRad);
-            z += pas * Math.sin(pitchRad);
+            x += pas * H[0];
+            y += pas * H[1];
+            z += pas * H[2];
 
             minX = Math.min(minX, x);
             maxX = Math.max(maxX, x);
+
             minY = Math.min(minY, y);
             maxY = Math.max(maxY, y);
+
             minZ = Math.min(minZ, z);
             maxZ = Math.max(maxZ, z);
+        }
+        @Override
+        public void avancerSansTracer() {
+    // Exactement la même logique que avancer() pour la mesure
+            x += pas * H[0];
+            y += pas * H[1];
+            z += pas * H[2];
+
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x);
+
+            minY = Math.min(minY, y);
+            maxY = Math.max(maxY, y);
+
+            minZ = Math.min(minZ, z);
+            maxZ = Math.max(maxZ, z);
+        }
+        @Override
+        public void demiTour() {
+
+            H[0] = -H[0];
+            H[1] = -H[1];
+            H[2] = -H[2];
+        }
+        @Override
+        public void tournerDroite() {
+
+            double rad = Math.toRadians(angle);
+
+            double[] H2 = {
+                    H[0]*Math.cos(rad) + L[0]*Math.sin(rad),
+                    H[1]*Math.cos(rad) + L[1]*Math.sin(rad),
+                    H[2]*Math.cos(rad) + L[2]*Math.sin(rad)
+            };
+
+            double[] L2 = {
+                    -H[0]*Math.sin(rad) + L[0]*Math.cos(rad),
+                    -H[1]*Math.sin(rad) + L[1]*Math.cos(rad),
+                    -H[2]*Math.sin(rad) + L[2]*Math.cos(rad)
+            };
+
+            H = H2;
+            L = L2;
         }
 
         @Override
-        public void avancerSansTracer() {
+        public void tournerGauche() {
 
-            double yawRad = Math.toRadians(yaw);
-            double pitchRad = Math.toRadians(pitch);
+            double rad = Math.toRadians(angle);
 
-            x += pas * Math.cos(pitchRad) * Math.cos(yawRad);
-            y += pas * Math.cos(pitchRad) * Math.sin(yawRad);
-            z += pas * Math.sin(pitchRad);
+            double[] H2 = {
+                    H[0]*Math.cos(rad) - L[0]*Math.sin(rad),
+                    H[1]*Math.cos(rad) - L[1]*Math.sin(rad),
+                    H[2]*Math.cos(rad) - L[2]*Math.sin(rad)
+            };
 
-            minX = Math.min(minX, x);
-            maxX = Math.max(maxX, x);
-            minY = Math.min(minY, y);
-            maxY = Math.max(maxY, y);
-            minZ = Math.min(minZ, z);
-            maxZ = Math.max(maxZ, z);
+            double[] L2 = {
+                    H[0]*Math.sin(rad) + L[0]*Math.cos(rad),
+                    H[1]*Math.sin(rad) + L[1]*Math.cos(rad),
+                    H[2]*Math.sin(rad) + L[2]*Math.cos(rad)
+            };
+
+            H = H2;
+            L = L2;
         }
 
-        @Override public void tournerDroite() { yaw += angle; }
-        @Override public void tournerGauche() { yaw -= angle; }
+        @Override
+        public void monter() {
 
-        @Override public void monter() { pitch += angle; }
-        @Override public void descendre() { pitch -= angle; }
+            double rad = Math.toRadians(angle);
+
+            double[] H2 = {
+                    H[0]*Math.cos(rad) - U[0]*Math.sin(rad),
+                    H[1]*Math.cos(rad) - U[1]*Math.sin(rad),
+                    H[2]*Math.cos(rad) - U[2]*Math.sin(rad)
+            };
+
+            double[] U2 = {
+                    H[0]*Math.sin(rad) + U[0]*Math.cos(rad),
+                    H[1]*Math.sin(rad) + U[1]*Math.cos(rad),
+                    H[2]*Math.sin(rad) + U[2]*Math.cos(rad)
+            };
+
+            H = H2;
+            U = U2;
+        }
+
+        @Override
+        public void descendre() {
+
+            double rad = Math.toRadians(angle);
+
+            double[] H2 = {
+                    H[0]*Math.cos(rad) + U[0]*Math.sin(rad),
+                    H[1]*Math.cos(rad) + U[1]*Math.sin(rad),
+                    H[2]*Math.cos(rad) + U[2]*Math.sin(rad)
+            };
+
+            double[] U2 = {
+                    -H[0]*Math.sin(rad) + U[0]*Math.cos(rad),
+                    -H[1]*Math.sin(rad) + U[1]*Math.cos(rad),
+                    -H[2]*Math.sin(rad) + U[2]*Math.cos(rad)
+            };
+
+            H = H2;
+            U = U2;
+        }
+
+        @Override
+        public void roulerDroite() {}
+        @Override
+        public void roulerGauche() {}
+
+        /*@Override
+        public void feuille() {}*/
 
         @Override
         public void sauvegarderEtat() {
-            pile.push(new double[]{x, y, z, yaw, pitch});
+
+            pile.push(new double[][]{
+                    {x,y,z},
+                    H.clone(),
+                    L.clone(),
+                    U.clone()
+            });
         }
 
         @Override
         public void restaurerEtat() {
+
             if (!pile.isEmpty()) {
-                double[] e = pile.pop();
-                x = e[0];
-                y = e[1];
-                z = e[2];
-                yaw = e[3];
-                pitch = e[4];
+
+                double[][] e = pile.pop();
+
+                x = e[0][0];
+                y = e[0][1];
+                z = e[0][2];
+
+                H = e[1];
+                L = e[2];
+                U = e[3];
             }
         }
 
-        @Override public void setAngleRotation(double angle) { this.angle = angle; }
-        @Override public void setLongueurPas(double longueur) { this.pas = longueur; }
-        @Override public void reset() { pile.clear(); }
+        @Override public void setAngleRotation(double angle){ this.angle = angle; }
+        @Override public void setLongueurPas(double longueur){ this.pas = longueur; }
+        @Override public void reset(){ pile.clear(); }
     }
 }
