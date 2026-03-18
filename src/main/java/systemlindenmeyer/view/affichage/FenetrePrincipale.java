@@ -164,10 +164,8 @@ public class FenetrePrincipale extends Application {
     // Angle
         panneauControle.getAngle().setText(String.valueOf(systeme.getAngle()));
     
-    // Itérations (valeur par défaut)
         panneauControle.getIterations().getValueFactory().setValue(4);
     
-    // Règles
         List<String> reglesTexte = new ArrayList<>();
         Map<Character, List<Regle>> reglesMap = systeme.getRegles();
     
