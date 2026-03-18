@@ -19,22 +19,35 @@ public class Tortue2D implements Tortue {
         this.gc = gc;
         this.x = startX;
         this.y = startY;
-        gc.setStroke(Color.DARKGREEN);
-        gc.setLineWidth(1.8);
+        gc.setStroke(Color.GREEN);
+        gc.setLineWidth(1);
     }
 
     @Override
     public void avancer() {
-        double r = Math.toRadians(direction);
-        double nx = x + pas * Math.cos(r);
-        double ny = y + pas * Math.sin(r);
-        gc.strokeLine(x, y, nx, ny);
-        x = nx; y = ny;
+        double direction = Math.toRadians(this.direction);
+        double newX = x + pas * Math.cos(direction);
+        double newY = y + pas * Math.sin(direction);
+        gc.strokeLine(x, y, newX, newY);
+        x = newX; y = newY;
     }
+    @Override
+    public void monter() {}
 
+    @Override
+    public void descendre() {}
     @Override public void tournerDroite() { direction += angleRotation; }
     @Override public void tournerGauche() { direction -= angleRotation; }
 
+    @Override
+    public void roulerDroite() {}
+
+    @Override
+    public void roulerGauche() {}
+    /*@Override
+    public void feuille() {}*/
+    @Override
+    public void demiTour() {}
     @Override public void sauvegarderEtat() {
         pile.push(new EtatTortue2D(x, y, direction));
     }
@@ -45,11 +58,6 @@ public class Tortue2D implements Tortue {
             x = e.getX(); y = e.getY(); direction = e.getDirection();
         }
     }
-    @Override
-    public void monter() {}
-
-    @Override
-    public void descendre() {}
 
     @Override public void setAngleRotation(double a) { angleRotation = a; }
     @Override public void setLongueurPas(double l) { pas = l; }
