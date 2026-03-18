@@ -29,6 +29,7 @@ public class PanneauVisualiser3D {
     private final PointLight sun;
     private final AmbientLight ambient;
 
+    // NOUVEAUX ÉLÉMENTS
     private final Sphere ciel;
     private final Sphere lune;
 
@@ -46,6 +47,7 @@ public class PanneauVisualiser3D {
         camera.setTranslateZ(-1500);
         subScene.setCamera(camera);
 
+        // ================= SOL =================
         Box sol = new Box(3000, 5, 3000);
         double niveauSol = 150;
         sol.setTranslateY(niveauSol);
@@ -61,8 +63,9 @@ public class PanneauVisualiser3D {
         }
         sol.setMaterial(sol_Mat);
 
+        // ================= CIEL (SPHÈRE GÉANTE) =================
         ciel = new Sphere(5000);
-        ciel.setCullFace(CullFace.FRONT); 
+        ciel.setCullFace(CullFace.FRONT); // voir intérieur
 
         PhongMaterial cielMat = new PhongMaterial();
         try {
@@ -75,6 +78,7 @@ public class PanneauVisualiser3D {
         }
         ciel.setMaterial(cielMat);
 
+        // ================= LUNE =================
         lune = new Sphere(120);
 
         PhongMaterial luneMat = new PhongMaterial();
@@ -92,7 +96,9 @@ public class PanneauVisualiser3D {
         lune.setTranslateY(-550);
         lune.setTranslateZ(1800);
 
-        lune.setVisible(false);
+        lune.setVisible(false); // visible seulement en mode nuit
+
+        // ================= LUMIÈRES =================
         sun = new PointLight(Color.WHITE);
         sun.setTranslateX(-380);
         sun.setTranslateY(-580);
@@ -109,14 +115,17 @@ public class PanneauVisualiser3D {
         rotateX = new Rotate(0, 0, niveauSol, 0, Rotate.X_AXIS);
         rotateY = new Rotate(0, 0, niveauSol, 0, Rotate.Y_AXIS);
 
-        groupePlante.getTransforms().addAll(rotateX, rotateY);
+        groupePlante.getTransforms().addAll(rotateY, rotateX);
 
         activerSouris();
         activerZoom();
     }
+
+    // ================= MODE JOUR / NUIT =================
     public void setModeNuit(boolean nuit) {
 
         if (!nuit) {
+            // JOUR
             subScene.setFill(Color.web("#B3E5FC"));
             ambient.setColor(Color.rgb(100,100,100));
             sun.setColor(Color.WHITE);
@@ -124,10 +133,13 @@ public class PanneauVisualiser3D {
             ciel.setVisible(false);
 
         } else {
+            // NUIT
             subScene.setFill(Color.BLACK);
 
+            // plus de lumière pour voir la plante
             ambient.setColor(Color.rgb(40,70,40));
 
+            // lumière un peu verte
             sun.setColor(Color.web("#9FD4B0"));
 
             lune.setVisible(true);
@@ -157,8 +169,8 @@ public class PanneauVisualiser3D {
                 rotateY.setAngle(rotateY.getAngle() + deltaX * 0.3);
                 double newAngleX = rotateX.getAngle() - deltaY * 0.3;
 
-                double maxAngle = 85;
-                double minAngle = -5;
+                double maxAngle = 65;
+                double minAngle = -70;
 
                 newAngleX = Math.max(minAngle, Math.min(maxAngle, newAngleX));
                 rotateX.setAngle(newAngleX);
