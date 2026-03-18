@@ -44,13 +44,58 @@ public class PanneauExemples {
     }
 
     private Exemple getExemple(int i) {
+
         return switch (i) {
-            case 1 -> new Exemple("F", 22.5, 4, List.of("F:FF-[-F+F+F]+[+F-F-F]"));
-            case 2 -> new Exemple("X", 22.5, 5, List.of("X : F-[[X]+X]+F[+FX]-X", "F : FF"));
-            case 3 -> new Exemple("F", 90, 6, List.of("F : F+F-F-F+F"));
-            case 4 -> new Exemple("X", 25.7, 7, List.of("X : F[+X][-X]FX","F: FF"));
-            case 5 ->  new Exemple("F--F--F",60,5,List.of("F : F+F--F+F"));
-            default -> new Exemple("F", 20, 5, List.of("F : F[+F]F[-F][F]"));
+
+            case 1 -> new Exemple(
+                    "X",
+                    22.5,
+                    6,
+                    List.of(
+                            "X : F-[[&X]/+X]+F[+&FX]-X",
+                            "F : FF"
+                    )
+            );
+
+            case 2 -> new Exemple(
+                    "X",
+                    25,
+                    6,
+                    List.of(
+                            "X : F[+X]F[-X]&X^X",
+                            "F : FF"
+                    )
+            );
+
+            case 3 -> new Exemple(
+                    "X",
+                    22,
+                    6,
+                    List.of(
+                            "X : F[+X][-X][&X][^X]",
+                            "F : FF"
+                    )
+            );
+
+            case 4 -> new Exemple(
+                    "X",
+                    20,
+                    5,
+                    List.of(
+                            "X : F[+X]F[-X]F[&X]F[^X]",
+                            "F : FF"
+                    )
+            );
+
+            default -> new Exemple(
+                    "X",
+                    22.5,
+                    4,
+                    List.of(
+                            "X :  F[+X]F[-X]F[&X]F[^X]F[/X]F[\\X]",
+                            "F : FF"
+                    )
+            );
         };
     }
 }
