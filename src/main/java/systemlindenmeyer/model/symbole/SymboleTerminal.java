@@ -86,22 +86,14 @@ public class SymboleTerminal implements Symbole
 
 
             default:
-                /*if (lettre >= 'A' && lettre <= 'Z') {
+                if (lettre >= 'A' && lettre <= 'Z') {
                     tortue.avancer();
-                }*/
+                }
                 break;
         }
     }
 
-    /**
-     * Pour pouvoir applique les règles du L-System pour produire une nouvelle séquence de symboles.
-     * Si le symbole est terminal on le retourne
-     * Sinon on cherche la règle du contexte
-     * Si cette règle n'est pas nulle, on retourne la séquence produite par la règle
-     * Sinon on retourne le symbole lui-meme
-     * @param  contexte
-     * @return Une sequence
-     */
+
     @Override
     public Symbole developper(Contexte contexte) {
         // Cherche si on a une règle pour cette lettre
