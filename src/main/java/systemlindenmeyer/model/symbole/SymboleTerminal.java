@@ -86,9 +86,9 @@ public class SymboleTerminal implements Symbole
 
 
             default:
-                if (lettre >= 'A' && lettre <= 'Z') {
+                /*if (lettre >= 'A' && lettre <= 'Z') {
                     tortue.avancer();
-                }
+                }*/
                 break;
         }
     }
