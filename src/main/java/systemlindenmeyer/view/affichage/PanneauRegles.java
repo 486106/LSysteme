@@ -31,7 +31,7 @@ public class PanneauRegles {
         ajouterLigne(false);
         root.getChildren().addAll(liste, ajouter);
     }
-   
+
    private void ajouterLigne(boolean supprimable) {
     TextField r = new TextField();
     r.setPromptText("F : FF");

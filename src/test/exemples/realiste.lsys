@@ -3,5 +3,5 @@ axiom: F
 angle: 25.0
 
 F : F[+F]F[-F]F : 40.0
-F : [+F]F : 30.0
+F : F[+F]F : 30.0
 F : F[-F]F : 30.0

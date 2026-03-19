@@ -167,23 +167,23 @@ public class FenetrePrincipale extends Application {
         panneauControle.getIterations().getValueFactory().setValue(4);
     
         List<String[]> reglesPourUI = new ArrayList<>(); // On change le type pour stocker {Regle, Proba}
-        Map<Character, List<Regle>> reglesMap = systeme.getRegles();
+    Map<Character, List<Regle>> reglesMap = systeme.getRegles();
 
-        for (List<Regle> liste : reglesMap.values()) {
-            for (Regle r : liste) {
-                if (r instanceof RegleSimple) {
-                    reglesPourUI.add(new String[]{r.getPredecesseur() + ":" + r.getSuccesseur(), "100"});
-                } else if (r instanceof RegleStochastique rs) {
-                    for (var opt : rs.getOptions()) {
-                        reglesPourUI.add(new String[]{
-                            rs.getPredecesseur() + ":" + opt.getProduction().toString(),
-                            String.valueOf(opt.getProbabilite() * 100)
-                        });
-                    }
-             }
+    for (List<Regle> liste : reglesMap.values()) {
+        for (Regle r : liste) {
+            if (r instanceof RegleSimple) {
+                reglesPourUI.add(new String[]{r.getPredecesseur() + ":" + r.getSuccesseur(), "100"});
+            } else if (r instanceof RegleStochastique rs) {
+                for (var opt : rs.getOptions()) {
+                    reglesPourUI.add(new String[]{
+                        rs.getPredecesseur() + ":" + opt.getProduction().toString(),
+                        String.valueOf(opt.getProbabilite() * 100)
+                    });
+                }
             }
         }
-        panneauControle.getRegles().chargerReglesV2(reglesPourUI);
+    }
+    panneauControle.getRegles().chargerReglesV2(reglesPourUI);
     }
     public static void main(String[] args) {
         launch();
