@@ -166,30 +166,24 @@ public class FenetrePrincipale extends Application {
     
         panneauControle.getIterations().getValueFactory().setValue(4);
     
-        List<String> reglesTexte = new ArrayList<>();
+        List<String[]> reglesPourUI = new ArrayList<>(); // On change le type pour stocker {Regle, Proba}
         Map<Character, List<Regle>> reglesMap = systeme.getRegles();
-    
-        for (Map.Entry<Character, List<Regle>> entry : reglesMap.entrySet()) {
-            for (Regle r : entry.getValue()) {
+
+        for (List<Regle> liste : reglesMap.values()) {
+            for (Regle r : liste) {
                 if (r instanceof RegleSimple) {
-                    reglesTexte.add(r.getPredecesseur() + " : " + r.getSuccesseur());
-                } else if (r instanceof RegleStochastique) {
-                // Format spécial pour stochastique
-                    RegleStochastique rs = (RegleStochastique) r;
-                // TODO: extraire le format texte
-                    for (RegleStochastique.OptionRegle opt : rs.getOptions()) {
-                    // On multiplie par 100 car ton analyseur attend des pourcentages
-                        String ligne = String.format("%c:%s:%.1f", 
-                                    rs.getPredecesseur(), 
-                                    opt.getProduction().toString(), 
-                                    opt.getProbabilite() * 100);
-                        reglesTexte.add(ligne);
+                    reglesPourUI.add(new String[]{r.getPredecesseur() + ":" + r.getSuccesseur(), "100"});
+                } else if (r instanceof RegleStochastique rs) {
+                    for (var opt : rs.getOptions()) {
+                        reglesPourUI.add(new String[]{
+                            rs.getPredecesseur() + ":" + opt.getProduction().toString(),
+                            String.valueOf(opt.getProbabilite() * 100)
+                        });
                     }
-                }
+             }
             }
         }
-    
-        panneauControle.getRegles().chargerRegles(reglesTexte);
+        panneauControle.getRegles().chargerReglesV2(reglesPourUI);
     }
     public static void main(String[] args) {
         launch();

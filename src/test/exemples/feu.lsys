@@ -2,5 +2,5 @@ name: DragonCurve
 axiom: FX
 angle: 90.0
 
-X:X+YF+
-Y:-FX-Y
+X : X+YF+ : 50
+Y : -FX-Y : 50

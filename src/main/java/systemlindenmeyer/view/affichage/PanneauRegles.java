@@ -124,5 +124,19 @@ public class PanneauRegles {
         }
     }
 
+    public void chargerReglesV2(List<String[]> reglesInfo) {//juste ici c'est une liste de string{Regles,Proba} mais chaque liste comme un tableau
+        liste.getChildren().clear();
+        for (int i = 0; i < reglesInfo.size(); i++) {
+            ajouterLigne(i != 0); 
+            HBox ligne = (HBox) liste.getChildren().get(liste.getChildren().size() - 1);
+        
+            TextField champRegle = (TextField) ligne.getChildren().get(0);
+            TextField champPourcent = (TextField) ligne.getChildren().get(1);
+
+            champRegle.setText(reglesInfo.get(i)[0]);    // ici le 0 est la valeur de la règle
+            champPourcent.setText(reglesInfo.get(i)[1]); // ici le 1 est la valeur du pourcentage
+        }
+    }
+
 
 }
