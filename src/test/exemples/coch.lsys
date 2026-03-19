@@ -1,0 +1,6 @@
+ajouter un toogle pour soit ajouter ou retirer les feuille de l'arbre histoire de mieux voir les tiges et autres
+
+ensuite rechanger l'ambiance on n'en a pas besoin car c'est pas trop ouf
+
+
+et aussi bon on résoud le problème de timeout peut être en utilisant un Thread pour arrêter le programme si le temps est dépassé
