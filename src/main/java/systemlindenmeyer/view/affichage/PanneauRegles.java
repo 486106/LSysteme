@@ -31,7 +31,7 @@ public class PanneauRegles {
         ajouterLigne(false);
         root.getChildren().addAll(liste, ajouter);
     }
-   
+
    private void ajouterLigne(boolean supprimable) {
     TextField r = new TextField();
     r.setPromptText("F : FF");
@@ -123,6 +123,20 @@ public class PanneauRegles {
             champPourcent.setText(String.valueOf(pourcentage));
         }
     }
+
+    public void chargerReglesV2(List<String[]> reglesInfo) {
+    liste.getChildren().clear();
+    for (int i = 0; i < reglesInfo.size(); i++) {
+        ajouterLigne(i != 0); // La première n'est pas supprimable
+        HBox ligne = (HBox) liste.getChildren().get(liste.getChildren().size() - 1);
+        
+        TextField champRegle = (TextField) ligne.getChildren().get(0);
+        TextField champPourcent = (TextField) ligne.getChildren().get(1);
+
+        champRegle.setText(reglesInfo.get(i)[0]);    // "F:F[+F]"
+        champPourcent.setText(reglesInfo.get(i)[1]); // "40.0"
+    }
+}
 
 
 }

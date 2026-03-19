@@ -5,5 +5,4 @@ angle: 20
 X : F[+X]F[-X]+X : 33
 X : F[+X]-X : 33
 X : F[-X]+X : 34
-
 F : FF 
