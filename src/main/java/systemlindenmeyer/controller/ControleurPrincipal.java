@@ -36,21 +36,39 @@ public class ControleurPrincipal {
     // ===========================
     // MÉTHODE PRINCIPALE
     // ===========================
-    public void dessiner(String axiomeTexte,
-                         double angle,
-                         int iterations,
-                         List<PanneauRegles.RegleUI> reglesUI,
-                         boolean mode3D) {
-
+   public void dessiner(String axiomeTexte,
+                     double angle,
+                     int iterations,
+                     List<PanneauRegles.RegleUI> reglesUI,
+                     boolean mode3D) {
+    try {
         LSysteme systeme = construireSysteme(axiomeTexte, angle, reglesUI);
+        
         Symbole resultat = systeme.generer(iterations);
 
+        int nbSymboles = 0;
+        if (resultat instanceof systemlindenmeyer.model.symbole.Sequence s) {
+            nbSymboles = s.getEnfants().size();
+        } else {
+            nbSymboles = 1;
+        }
+
+        if (mode3D && nbSymboles > 50000) {
+             throw new RuntimeException("Dessin 3D annulé : trop de segments (" + nbSymboles + "). Réduisez les itérations.");
+        }
+
+        // 3. Rendu
         if (mode3D) {
             dessiner3D(resultat, angle);
         } else {
             dessiner2D(resultat, angle);
         }
+
+    } catch (RuntimeException e) {
+        // Affiche l'erreur à l'utilisateur au lieu de faire planter l'application
+        afficherAlerte("Attention", e.getMessage());
     }
+}
 
     // ===========================
     // CONSTRUCTION SYSTEME
@@ -454,5 +472,13 @@ public class ControleurPrincipal {
         @Override public void setAngleRotation(double angle){ this.angle = angle; }
         @Override public void setLongueurPas(double longueur){ this.pas = longueur; }
         @Override public void reset(){ pile.clear(); }
+    }
+
+    private void afficherAlerte(String titre, String message) {
+    javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+    alert.setTitle(titre);
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
     }
 }
