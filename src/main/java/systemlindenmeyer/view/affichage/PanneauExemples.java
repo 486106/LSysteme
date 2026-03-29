@@ -1,12 +1,12 @@
 package systemlindenmeyer.view.affichage;
 
+import java.util.List;
+import java.util.function.Consumer;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
-
-import java.util.List;
-import java.util.function.Consumer;
 
 public class PanneauExemples {
 
@@ -86,7 +86,7 @@ public class PanneauExemples {
                             "F : FF"
                     )
             );
-            case 5 -> new Exemple("FX",90,6,List.of("X : X+YF+","Y : -FX-Y"));
+            case 5 -> new Exemple("F",22.5,4,List.of("F:FF-[-F+F+F]+[+F-F-F]"));
 
             case 6 -> new Exemple("F-G-G",120,6,List.of("F : F-G+F+G-F","G : GG"));
 
