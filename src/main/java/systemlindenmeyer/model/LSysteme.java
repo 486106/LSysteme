@@ -39,10 +39,7 @@ public Symbole generer(int iterations) {
     Symbole courant = axiom;
 
     for (int i = 0; i < iterations; i++) {
-        
-        if (System.currentTimeMillis() - debut > TEMPS_MAX) {
-            throw new RuntimeException("Calcul trop long (itérations trop grandes)");
-        }
+       
         List<Symbole> symbolesList = new ArrayList<>();
         if (courant instanceof Sequence) {
             symbolesList.addAll(((Sequence) courant).getEnfants());
@@ -54,6 +51,10 @@ public Symbole generer(int iterations) {
         }
         List<Symbole> resultats = new ArrayList<>();
         for (Symbole symbole : symbolesList) {
+             
+            if (System.currentTimeMillis() - debut > TEMPS_MAX) {
+                throw new RuntimeException("Calcul trop long (itérations trop grandes)");
+            }
             List<Symbole> tempList = new ArrayList<>();
             tempList.add(symbole);
             Contexte contexte = new Contexte(tempList, regles);
