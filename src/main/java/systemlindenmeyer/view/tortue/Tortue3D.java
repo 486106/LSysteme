@@ -21,7 +21,7 @@ public class Tortue3D implements Tortue {
 
     private double angle;
     private double pas = 8;
-
+    private Boolean afficherFeuille = true;
     private int profondeur = 0;
     private int nbfeuilles = 0;
     private final int MAX_FEUILLES = 4000;
@@ -71,7 +71,7 @@ public class Tortue3D implements Tortue {
 
         // feuilles
         double proba= 0.08+(profondeur*0.015);
-        if (profondeur >5 && rayon < 2 && Math.random() < proba) {
+        if (afficherFeuille && profondeur >5 && rayon < 2 && Math.random() < proba) {
             ajouterFeuillage(newX, newY, newZ);
         }
 
@@ -304,6 +304,10 @@ public class Tortue3D implements Tortue {
     @Override
     public void setLongueurPas(double longueur) {
         this.pas = longueur;
+    }
+
+    public void setAfficherFeuille(Boolean afficherFeuille) {
+        this.afficherFeuille = afficherFeuille;
     }
 
     @Override

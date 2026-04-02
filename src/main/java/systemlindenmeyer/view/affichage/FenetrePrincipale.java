@@ -62,13 +62,14 @@ public class FenetrePrincipale extends Application {
         ControleurPrincipal controleur =
                 new ControleurPrincipal(
                         panneauVisualiser2D.getCanvas(),
-                        panneauVisualiser3D
+                        panneauVisualiser3D,panneauControle
                 );
 
         panneauControle.getDessiner().setOnAction(e -> {
             try {
 
                 boolean mode3D = panneauControle.getChoix3D().isSelected();
+                boolean modeSec = panneauControle.getModeSec().isSelected();
 
                 panneauVisualiser2D.getVue().setVisible(!mode3D);
                 panneauVisualiser3D.getVue().setVisible(mode3D);
@@ -77,14 +78,13 @@ public class FenetrePrincipale extends Application {
                     panneauVisualiser2D.resetZoom();
                 }
 
-                panneauVisualiser3D.setModeNuit(panneauControle.isModeNuit());
 
                 controleur.dessiner(
                         panneauControle.getAxiom().getText(),
                         Double.parseDouble(panneauControle.getAngle().getText()),
                         panneauControle.getIterations().getValue(),
                         panneauControle.getRegles().getRegles(),
-                        mode3D
+                        mode3D,modeSec
                 );
 
             } catch (Exception ex) {
@@ -141,11 +141,12 @@ public class FenetrePrincipale extends Application {
             
             // Dessiner automatiquement
             boolean mode3D = panneauControle.getChoix3D().isSelected();
+            boolean modeSec = panneauControle.getModeSec().isSelected();
             controleur.dessiner(
                 panneauControle.getAxiom().getText(),
                 Double.parseDouble(panneauControle.getAngle().getText()),
                 panneauControle.getIterations().getValue(),
-                panneauControle.getRegles().getRegles(),mode3D
+                panneauControle.getRegles().getRegles(),mode3D,modeSec
             );
             
         } catch (Exception ex) {

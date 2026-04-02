@@ -88,7 +88,7 @@ public class PanneauExemples {
             );
             case 5 -> new Exemple("F",22.5,4,List.of("F:FF-[-F+F+F]+[+F-F-F]"));
 
-            case 6 -> new Exemple("F-G-G",120,6,List.of("F : F-G+F+G-F","G : GG"));
+            case 6 -> new Exemple("F-F-F",120,6,List.of("F : F-F+F+F-F","F : FF"));
 
             case 7 -> new Exemple("F",35,4,List.of("F : F[+FF][-FF]F[-F][+F]F"));
 

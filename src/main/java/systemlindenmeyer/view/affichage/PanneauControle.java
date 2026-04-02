@@ -1,12 +1,7 @@
 package systemlindenmeyer.view.affichage;
 
 import javafx.geometry.Insets;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -20,9 +15,8 @@ public class PanneauControle {
 ///pour le parser
     private final Button chargerFichier;
     private final Label fichierCharge;
-
     private final Button dessiner, effacer,resetZoom;
-    private final RadioButton choix2D,choix3D,modeJour, modeNuit;
+    private final RadioButton choix2D,choix3D,modeJour, modeSec;
     private final String fontStyle = "-fx-font-size: 12px; -fx-font-style: italic; -fx-font-weight: bold;";
     public PanneauControle() {
 
@@ -40,17 +34,17 @@ public class PanneauControle {
         choix2D.setToggleGroup(group);
         choix3D.setToggleGroup(group);
         choix2D.setSelected(true);
-
-        modeJour = new RadioButton("Jour");
-        modeNuit = new RadioButton("Nuit");
+        modeJour = new RadioButton("Vert");
+        modeSec = new RadioButton("Sec");
         ToggleGroup groupeModeLumiere = new ToggleGroup();
         modeJour.setToggleGroup(groupeModeLumiere);
-        modeNuit.setToggleGroup(groupeModeLumiere);
+        modeSec.setToggleGroup(groupeModeLumiere);
 
         modeJour.setSelected(true);
         panneauRegles = new PanneauRegles();
         dessiner = new Button("Dessiner");
         effacer = new Button("Effacer");
+        //sansFeuilles=new Button("Arbre sec");
         resetZoom = new Button("Reset zoom");
         resetZoom.setPrefSize(180, 38);
         dessiner.setId("btnDessiner");
@@ -58,8 +52,6 @@ public class PanneauControle {
         resetZoom.setId("btnReset");
         dessiner.setPrefSize(180, 38);
         effacer.setPrefSize(180, 38);
-
-
         chargerFichier = new Button("Charger fichier .lsys");
         fichierCharge = new Label("Aucun fichier chargé");
         fichierCharge.setStyle("-fx-text-fill: gray;");
@@ -75,7 +67,7 @@ public class PanneauControle {
     private HBox ligneLumiere() {
         Label lbl = new Label("Ambiance :");
         lbl.setStyle(fontStyle + "-fx-text-fill: #333;");
-        return new HBox(10, lbl, modeJour, modeNuit);
+        return new HBox(10, lbl, modeJour, modeSec);
     }
     private HBox ligneMode() {
         Label lbl = new Label("Affichage :");
@@ -91,23 +83,28 @@ public class PanneauControle {
                 new VBox(10, dessiner, effacer),
                 ligneMode(),
                 ligneLumiere(),
-                new VBox(10, dessiner, effacer, resetZoom)
+                new VBox(10, dessiner, effacer,resetZoom)
 
         );
         root.setPadding(new Insets(15));
         root.getStyleClass().add("control-panel");
         return root;
     }
-    public boolean isModeNuit() {
-        return modeNuit.isSelected();
+
+    public RadioButton getModeJour() {
+        return modeJour;
     }
+
+    public RadioButton getModeSec() {
+        return modeSec;
+    }
+
     public TextField getAxiom() { return axiom; }
     public TextField getAngle() { return angle; }
     public Spinner<Integer> getIterations() { return iterations; }
     public PanneauRegles getRegles() { return panneauRegles; }
     public Button getDessiner() { return dessiner; }
     public Button getEffacer() { return effacer; }
-
 
     public Button getChargerFichier() { return chargerFichier; }
     public Label getFichierCharge() { return fichierCharge; }

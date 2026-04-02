@@ -9,6 +9,7 @@ import systemlindenmeyer.model.LSysteme;
 import systemlindenmeyer.model.regle.RegleSimple;
 import systemlindenmeyer.model.regle.RegleStochastique;
 import systemlindenmeyer.model.symbole.Symbole;
+import systemlindenmeyer.view.affichage.PanneauControle;
 import systemlindenmeyer.view.affichage.PanneauRegles;
 import systemlindenmeyer.view.affichage.PanneauVisualiser3D;
 import systemlindenmeyer.view.tortue.EtatTortue2D;
@@ -22,15 +23,16 @@ public class ControleurPrincipal {
 
     private final Canvas canvas2D;
     private final PanneauVisualiser3D visualiser3D;
-
+    private  final PanneauControle panneauControle;
     private static final double MARGE_BAS = 30;
     private static final double MARGE_HAUT = 20;
     private static final double MARGE_LATERALE = 20;
-
+    private Boolean afficherFeuille = true;
     public ControleurPrincipal(Canvas canvas2D,
-                               PanneauVisualiser3D visualiser3D) {
+                               PanneauVisualiser3D visualiser3D, PanneauControle panneauControle) {
         this.canvas2D = canvas2D;
         this.visualiser3D = visualiser3D;
+        this.panneauControle = panneauControle;
     }
 
     // ===========================
@@ -40,7 +42,7 @@ public class ControleurPrincipal {
                      double angle,
                      int iterations,
                      List<PanneauRegles.RegleUI> reglesUI,
-                     boolean mode3D) {
+                     boolean mode3D,boolean modeSec) {
     try {
         LSysteme systeme = construireSysteme(axiomeTexte, angle, reglesUI);
         
@@ -59,7 +61,7 @@ public class ControleurPrincipal {
 
         // 3. Rendu
         if (mode3D) {
-            dessiner3D(resultat, angle);
+            dessiner3D(resultat, angle,modeSec);
         } else {
             dessiner2D(resultat, angle);
         }
@@ -154,14 +156,13 @@ public class ControleurPrincipal {
         Tortue2D tortue = new Tortue2D(gc, startX, startY);
         tortue.setAngleRotation(angle);
         tortue.setLongueurPas(pasBase * scale);
-
         resultat.interpreter(tortue);
     }
 
     // ===========================
     // VERSION 3D PROPRE
     // ===========================
-    private void dessiner3D(Symbole resultat, double angle) {
+    private void dessiner3D(Symbole resultat, double angle, boolean modeSec) {
 
         visualiser3D.clear();
 
@@ -192,7 +193,8 @@ public class ControleurPrincipal {
 
         tortue.setAngleRotation(angle);
         tortue.setLongueurPas(pasBase * scale);
-
+        boolean sec= panneauControle.getModeSec().isSelected();
+        tortue.setAfficherFeuille(!sec);
         resultat.interpreter(tortue);
 
         // ---------- 3️⃣ CENTRAGE ----------

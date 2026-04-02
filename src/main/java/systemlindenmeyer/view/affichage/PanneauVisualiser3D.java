@@ -15,7 +15,8 @@ public class PanneauVisualiser3D {
 
     private double mouseRotateStartX, mouseRotateStartY;
     private double mouseDragStartX, mouseDragStartY;
-
+    private  Boolean afficherFeuilles=true;
+    private final PanneauControle panneauControle;
     private final Rotate rotateX;
     private final Rotate rotateY;
 
@@ -25,7 +26,7 @@ public class PanneauVisualiser3D {
     public PanneauVisualiser3D() {
         Group monde = new Group();
         groupePlante = new Group();
-
+        panneauControle=new PanneauControle();
         // Fond neutre (gris clair ou blanc selon préférence, ici gris pour voir les volumes)
         subScene = new SubScene(monde, 800, 600, true, SceneAntialiasing.BALANCED);
         subScene.setFill(Color.LIGHTGRAY);
@@ -63,17 +64,6 @@ public class PanneauVisualiser3D {
 
         activerSouris();
         activerZoom();
-    }
-
-    // Gardé pour compatibilité avec ton controller, mais ne change que le fond
-    public void setModeNuit(boolean nuit) {
-        if (!nuit) {
-            subScene.setFill(Color.LIGHTGRAY);
-            ambient.setColor(Color.rgb(150, 150, 150));
-        } else {
-            subScene.setFill(Color.web("#1A1A1A")); // Gris très foncé
-            ambient.setColor(Color.rgb(80, 80, 80));
-        }
     }
 
     private void activerSouris() {
@@ -121,6 +111,10 @@ public class PanneauVisualiser3D {
             newZ = Math.max(-5000, Math.min(-100, newZ));
             camera.setTranslateZ(newZ);
         });
+    }
+
+    public Boolean getAfficherFeuilles() {
+        return afficherFeuilles;
     }
 
     public Group getGroupe3D() { return groupePlante; }
