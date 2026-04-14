@@ -1,8 +1,7 @@
-name: RealisticTree
+name: ArbreStochastique
 axiom: X
-angle: 20
+angle: 22.5
 
-X : F[+X]F[-X^]+X\\ : 33
-X : F[&+X]-X : 33
-X : F[-X]+X\\ : 34
-F : F&F^ : 0
+X : F[&+X][-X]F&X\\ : 60
+X : F[-X]FX\\ : 40
+F : F&F^

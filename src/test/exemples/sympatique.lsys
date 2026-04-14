@@ -2,9 +2,5 @@ name: PlanteElancé
 axiom: F
 angle: 22.5
 
-<<<<<<< HEAD
-F : FF : 0
-=======
-F:FF 
->>>>>>> master
+F : FF 
 X : F-[[X]+X]+F[+FX]-X : 100

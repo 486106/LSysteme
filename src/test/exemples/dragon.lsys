@@ -1,13 +1,6 @@
-name: BigStochasticTree
-axiom: X
-angle: 22.5
+name: DragonCurve
+axiom: FX
+angle: 90.0
 
-X : F[+X][-X]FX : 40
-X : F[+X]FX : 30
-X : F[-X]FX : 30
-
-<<<<<<< HEAD
-F : FF : 0
-=======
-F : FF 
->>>>>>> master
+X : X+YF+ : 50
+Y : -FX-Y : 50

@@ -2,8 +2,4 @@ name: ArbreVolume
 axiom: F
 angle: 22.5
 
-<<<<<<< HEAD
-F : FF-[&F]++[&F]--[&F]
-=======
 F : FF-[&F]++[&F]--[&F] : 100
->>>>>>> master

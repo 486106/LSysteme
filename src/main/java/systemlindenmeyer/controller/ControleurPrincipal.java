@@ -207,7 +207,7 @@ public class ControleurPrincipal {
     // ===========================
     // TORTUE DE MESURE (2D)
     // ===========================
-    private static class BoundingTortue implements Tortue {
+    public static class BoundingTortue implements Tortue {
 
         double x, y, direction;
         double pas, angle;
@@ -283,7 +283,7 @@ public class ControleurPrincipal {
         @Override public void setLongueurPas(double longueur) { this.pas = longueur; }
         @Override public void reset() { pile.clear(); }
     }
-    private static class BoundingTortue3D implements Tortue {
+    public static class BoundingTortue3D implements Tortue {
 
         double x, y, z;
 
