@@ -1,6 +1,5 @@
 name: DragonCurve
-axiom: FX
-angle: 90.0
+axiom: F
+angle: 22.5
 
-X : X+YF+ : 50
-Y : -FX-Y : 50
+F : F[&F][^F][/F][*F] : 100
