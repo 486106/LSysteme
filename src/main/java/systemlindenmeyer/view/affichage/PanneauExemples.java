@@ -12,6 +12,9 @@ public class PanneauExemples {
 
     private final HBox conteneur;
 
+    /**
+     * Constructeur
+     */
     public PanneauExemples(Consumer<Exemple> callback) {
         conteneur = new HBox(15);
         conteneur.setPadding(new Insets(10));
@@ -42,7 +45,9 @@ public class PanneauExemples {
             axiome = a; angle = ang; iterations = it; regles = r;
         }
     }
-
+    /**
+     * Les exemples de Lsystem
+     */
     private Exemple getExemple(int i) {
 
         return switch (i) {

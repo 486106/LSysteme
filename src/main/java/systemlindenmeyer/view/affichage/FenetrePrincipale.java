@@ -64,7 +64,9 @@ public class FenetrePrincipale extends Application {
                         panneauVisualiser2D.getCanvas(),
                         panneauVisualiser3D,panneauControle
                 );
-
+        /**
+         * gestion des evenements au click du souris
+         */
         panneauControle.getDessiner().setOnAction(e -> {
             try {
 
@@ -117,7 +119,7 @@ public class FenetrePrincipale extends Application {
 
 
 
-        // Dans start(), après avoir créé le contrôleur
+
     panneauControle.getChargerFichier().setOnAction(e -> {
     FileChooser fileChooser = new FileChooser();
     fileChooser.setTitle("Charger un L-système");
@@ -128,18 +130,26 @@ public class FenetrePrincipale extends Application {
     File fichier = fileChooser.showOpenDialog(stage);
     if (fichier != null) {
         try {
-            // Utiliser ton analyseur existant
+            /**
+             * Utilisation de l'analyseur existant
+             */
             AnalyseurLSysteme analyseur = new AnalyseurLSysteme();
             LSysteme systeme = analyseur.analyserFichier(fichier.getAbsolutePath());
-            
-            // Mettre à jour l'interface avec les données du fichier
+
+            /**
+             * Mis a jour de l'interface avec les données du fichier
+             */
             mettreAJourInterfaceDepuisSysteme(systeme);
-            
-            // Afficher le nom du fichier chargé
+
+            /**
+             * afficher le nom du fichier chargé
+             */
             panneauControle.getFichierCharge().setText("✓ " + fichier.getName());
             panneauControle.getFichierCharge().setStyle("-fx-text-fill: green;");
-            
-            // Dessiner automatiquement
+
+            /**
+             * Dessin automatique après chargement des fichiers
+             */
             boolean mode3D = panneauControle.getChoix3D().isSelected();
             boolean modeSec = panneauControle.getModeSec().isSelected();
             controleur.dessiner(
@@ -158,16 +168,22 @@ public class FenetrePrincipale extends Application {
     }
 });
     }
+    /**
+     *  mise a jour de l'interface utilisateur
+     */
     private void mettreAJourInterfaceDepuisSysteme(LSysteme systeme) {
-    // Axiome
+
         panneauControle.getAxiom().setText(systeme.getAxiom().toString());
     
-    // Angle
+
         panneauControle.getAngle().setText(String.valueOf(systeme.getAngle()));
     
         panneauControle.getIterations().getValueFactory().setValue(4);
-    
-        List<String[]> reglesPourUI = new ArrayList<>(); // On change le type pour stocker {Regle, Proba}
+
+        /**
+         *  On change le type pour stocker {Regle, Proba}
+         */
+        List<String[]> reglesPourUI = new ArrayList<>();
     Map<Character, List<Regle>> reglesMap = systeme.getRegles();
 
     for (List<Regle> liste : reglesMap.values()) {

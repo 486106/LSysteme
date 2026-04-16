@@ -8,6 +8,9 @@ import javafx.scene.PerspectiveCamera;
 
 public class PanneauVisualiser3D {
 
+    /**
+     * les attributs
+     */
     private final StackPane root;
     private final Group groupePlante;
     private final SubScene subScene;
@@ -37,27 +40,33 @@ public class PanneauVisualiser3D {
         camera.setTranslateZ(-1500);
         subScene.setCamera(camera);
 
-        // On définit le niveau zéro au centre
+        /**
+         * sol à la position 0
+         */
         double niveauSol = 0;
 
-        // ================= LUMIÈRES =================
-        // Une lumière directionnelle pour donner du relief aux branches
+        /**
+         * Lumière Principale
+         */
         sun = new PointLight(Color.WHITE);
         sun.setTranslateX(-500);
         sun.setTranslateY(-500);
         sun.setTranslateZ(-500);
 
-        // Une lumière ambiante pour éviter les zones totalement noires
+        /**
+         * lumière ambiante pour éviter les zones totalement noires
+         */
         ambient = new AmbientLight(Color.rgb(150, 150, 150));
 
-        // On ajoute uniquement la plante et les lumières au monde
         monde.getChildren().addAll(sun, ambient, groupePlante);
 
         root = new StackPane(subScene);
         subScene.widthProperty().bind(root.widthProperty());
         subScene.heightProperty().bind(root.heightProperty());
 
-        // Transformations pour la rotation à la souris
+        /**
+         * Transformations pour la rotation à la souris
+         */
         rotateX = new Rotate(0, 0, niveauSol, 0, Rotate.X_AXIS);
         rotateY = new Rotate(0, 0, niveauSol, 0, Rotate.Y_AXIS);
         groupePlante.getTransforms().addAll(rotateY, rotateX);
@@ -65,7 +74,9 @@ public class PanneauVisualiser3D {
         activerSouris();
         activerZoom();
     }
-
+    /**
+     * Gestion des evenement au souris
+     */
     private void activerSouris() {
         root.setOnMousePressed(e -> {
             if (e.isPrimaryButtonDown()) {

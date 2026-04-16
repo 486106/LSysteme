@@ -54,8 +54,7 @@ public class Tortue2D implements Tortue {
 
     @Override
     public void roulerGauche() {}
-    /*@Override
-    public void feuille() {}*/
+
     @Override
     public void demiTour() {}
     @Override public void sauvegarderEtat() {

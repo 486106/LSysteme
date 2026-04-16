@@ -12,7 +12,7 @@ public class PanneauControle {
     private final Spinner<Integer> iterations;
     private final PanneauRegles panneauRegles;
 
-///pour le parser
+ //pour le parser
     private final Button chargerFichier;
     private final Label fichierCharge;
     private final Button dessiner, effacer,resetZoom;
@@ -20,6 +20,9 @@ public class PanneauControle {
     private final String fontStyle = "-fx-font-size: 12px; -fx-font-style: italic; -fx-font-weight: bold;";
     public PanneauControle() {
 
+        /**
+         * initialisation des composants graphiques
+         */
         axiom = new TextField();
         axiom.setPromptText("Axiome");
 
@@ -44,7 +47,6 @@ public class PanneauControle {
         panneauRegles = new PanneauRegles();
         dessiner = new Button("Dessiner");
         effacer = new Button("Effacer");
-        //sansFeuilles=new Button("Arbre sec");
         resetZoom = new Button("Reset zoom");
         resetZoom.setPrefSize(180, 38);
         dessiner.setId("btnDessiner");
@@ -59,6 +61,9 @@ public class PanneauControle {
         chargerFichier.setPrefSize(180, 38);
         chargerFichier.setId("btnCharger");
     }
+    /**
+     * Methodes d'orgasiations(layout) des composants
+     */
     private Label titre(String t) {
         Label l = new Label(t);
         l.getStyleClass().add("section-title");
@@ -90,7 +95,9 @@ public class PanneauControle {
         root.getStyleClass().add("control-panel");
         return root;
     }
-
+    /**
+     * les getters
+     */
     public RadioButton getModeJour() {
         return modeJour;
     }

@@ -14,7 +14,9 @@ public class Tortue3D implements Tortue {
 
     private double x, y, z;
 
-    // vecteurs orientation
+    /**
+     * Les vecteurs d'orientation
+     */
     private double[] H = {0, -1, 0};
     private double[] L = {-1, 0, 0};
     private double[] U = {0, 0, 1};
@@ -39,19 +41,24 @@ public class Tortue3D implements Tortue {
         this.z = 0;
     }
 
-    // =====================
-    // AVANCER
-    // =====================
+    /**
+     * Faire avancer la tortue 3D en dissinant un segment
+     * Mise a jour de la position
+     */
 
     @Override
     public void avancer() {
-
+/**
+ * Calcul de nouvelle position selon le vecteur H
+ */
         double newX = x + pas * H[0];
         double newY = y + pas * H[1];
         double newZ = z + pas * H[2];
 
         profondeur++;
-
+/**
+ * Calcul du rayon du cylindre avec diminution progressive selon la profondeur
+ */
         double rayonBase = 4.0;
         double rayon = Math.max(0.6, rayonBase * Math.pow(0.85, profondeur));
 
@@ -60,7 +67,9 @@ public class Tortue3D implements Tortue {
         PhongMaterial bois = new PhongMaterial();
         bois.setDiffuseColor(Color.web("#5D4037"));
         segment.setMaterial(bois);
-
+/**
+ * Positionnement du cylindre au milieu du segment tracé
+ */
         segment.setTranslateX((x + newX) / 2);
         segment.setTranslateY((y + newY) / 2);
         segment.setTranslateZ((z + newZ) / 2);
@@ -70,8 +79,8 @@ public class Tortue3D implements Tortue {
         groupe3D.getChildren().add(segment);
 
         // feuilles
-        double proba= 0.08+(profondeur*0.015);
-        if (afficherFeuille && profondeur >5 && rayon < 2 && Math.random() < proba) {
+        double proba = 0.08 + (profondeur * 0.015);
+        if (afficherFeuille && profondeur > 5 && rayon < 2 && Math.random() < proba) {
             ajouterFeuillage(newX, newY, newZ);
         }
 
@@ -85,12 +94,12 @@ public class Tortue3D implements Tortue {
         x = x + pas * H[0];
         y = y + pas * H[1];
         z = z + pas * H[2];
-    
+
     }
 
-    // =====================
-    // ALIGNEMENT CYLINDRE
-    // =====================
+    /**
+     * Orientation du cylindre pour suivre la direction du deplacement
+     */
 
     private void alignerCylinder(Cylinder cyl,
                                  double x1, double y1, double z1,
@@ -123,23 +132,23 @@ public class Tortue3D implements Tortue {
         cyl.getTransforms().add(new Rotate(angle, rx, ry, rz));
     }
 
-    // =====================
-    // FEUILLES
-    // =====================
+    /**
+     * Creation des feuilles
+     */
 
     private void ajouterFeuillage(double x, double y, double z) {
-        if(profondeur <3){
+        if (profondeur < 3) {
             return;
         }
-        int nb=2+(int)Math.random()*3;
-        for (int i=0;i<nb;i++){
+        int nb = 2 + (int) Math.random() * 3;
+        for (int i = 0; i < nb; i++) {
             double taille = 1.5 + Math.random();
-            Box feuille = new Box(taille,taille*0.2,taille);
+            Box feuille = new Box(taille, taille * 0.2, taille);
 
             PhongMaterial vert = new PhongMaterial();
             vert.setDiffuseColor(Color.color(
                     0.1,
-                    0.7+Math.random()*0.3,
+                    0.7 + Math.random() * 0.3,
                     0.1
             ));
 
@@ -149,14 +158,14 @@ public class Tortue3D implements Tortue {
             feuille.setTranslateY(y + (Math.random() - 0.5) * 10);
             feuille.setTranslateZ(z + (Math.random() - 0.5) * 10);
             feuille.setRotationAxis(Rotate.X_AXIS);
-            feuille.setRotate(Math.random()*360);
+            feuille.setRotate(Math.random() * 360);
             groupe3D.getChildren().add(feuille);
         }
     }
 
-    // =====================
-    // ROTATIONS
-    // =====================
+    /**
+     * Les differentes rotations
+     */
 
     @Override
     public void tournerGauche() {
@@ -195,9 +204,9 @@ public class Tortue3D implements Tortue {
         rotationU(180);
     }
 
-    // =====================
-    // ROTATION U
-    // =====================
+    /**
+     * Rotation suivant le vecteur U
+     */
 
     private void rotationU(double a) {
 
@@ -219,9 +228,9 @@ public class Tortue3D implements Tortue {
         L = newL;
     }
 
-    // =====================
-    // ROTATION L
-    // =====================
+    /**
+     * Rotation suivant le vecteur L
+     */
 
     private void rotationL(double a) {
 
@@ -243,9 +252,9 @@ public class Tortue3D implements Tortue {
         U = newU;
     }
 
-    // =====================
-    // ROTATION H
-    // =====================
+    /**
+     * Rotation suivant le vecteur H
+     */
 
     private void rotationH(double a) {
 
@@ -267,9 +276,9 @@ public class Tortue3D implements Tortue {
         U = newU;
     }
 
-    // =====================
-    // PILE
-    // =====================
+    /**
+     * Pile de sauvegarde
+     */
 
     @Override
     public void sauvegarderEtat() {
@@ -314,6 +323,6 @@ public class Tortue3D implements Tortue {
     public void reset() {
         pile.clear();
         profondeur = 0;
-        nbfeuilles=0;
+        nbfeuilles = 0;
     }
 }

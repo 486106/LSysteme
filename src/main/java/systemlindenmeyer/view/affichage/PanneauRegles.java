@@ -42,8 +42,10 @@ public class PanneauRegles {
     p.setPromptText("%");
     p.setPrefWidth(50);
     p.getStyleClass().add("percent-field");
-    
-    // Si c'est la première ligne et non supprimable, préremplir avec 100
+
+       /**
+        * Pourcentage =100% si une seule règle
+        */
     if (!supprimable) {
         p.setText("100");
     }
@@ -67,20 +69,26 @@ public class PanneauRegles {
 
     for (var n : liste.getChildren()) {
         HBox l = (HBox) n;
-        
-        // Récupérer la règle
+
+        /**
+         * Reuperer la règles
+         */
         String regleTexte = ((TextField) l.getChildren().get(0)).getText();
-        
-        // Récupérer le pourcentage
+
+        /**
+         * Récuperer le pourcentage
+         */
         TextField champPourcent = (TextField) l.getChildren().get(1);
         String pourcentTexte = champPourcent.getText();
         
         double pourcentage;
-        
-        // Si le champ pourcentage est vide, mettre 100
+
+        /**
+         * Pourcentage = 100% si champ vide
+         */
         if (pourcentTexte == null || pourcentTexte.trim().isEmpty()) {
             pourcentage = 100.0;
-            champPourcent.setText("100"); // Pour afficher 100
+            champPourcent.setText("100");
         } else {
             pourcentage = Double.parseDouble(pourcentTexte);
         }
@@ -89,7 +97,9 @@ public class PanneauRegles {
         res.add(new RegleUI(regleTexte, pourcentage));
     }
 
-    // Vérifier la somme seulement s'il y a plusieurs règles
+        /**
+         * Validation de la somme des pourcentages des règles
+         */
     if (res.size() > 1 && Math.abs(somme - 100) > 0.01) {
         throw new IllegalArgumentException(
             "La somme des pourcentages doit être 100% (actuelle: " + somme + "%)"
@@ -123,8 +133,10 @@ public class PanneauRegles {
             champPourcent.setText(String.valueOf(pourcentage));
         }
     }
-
-    public void chargerReglesV2(List<String[]> reglesInfo) {//juste ici c'est une liste de string{Regles,Proba} mais chaque liste comme un tableau
+    /**
+     * Liste de string{Regles,Proba} mais chaque liste comme un tableau
+     */
+    public void chargerReglesV2(List<String[]> reglesInfo) {
         liste.getChildren().clear();
         for (int i = 0; i < reglesInfo.size(); i++) {
             ajouterLigne(i != 0); 
@@ -133,8 +145,8 @@ public class PanneauRegles {
             TextField champRegle = (TextField) ligne.getChildren().get(0);
             TextField champPourcent = (TextField) ligne.getChildren().get(1);
 
-            champRegle.setText(reglesInfo.get(i)[0]);    // ici le 0 est la valeur de la règle
-            champPourcent.setText(reglesInfo.get(i)[1]); // ici le 1 est la valeur du pourcentage
+            champRegle.setText(reglesInfo.get(i)[0]);
+            champPourcent.setText(reglesInfo.get(i)[1]);
         }
     }
 

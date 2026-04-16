@@ -1,4 +1,7 @@
 package systemlindenmeyer.view.tortue;
+/**
+ * representation de l'état 3D de la tortue avec ses coordonnées et vecteurs
+ */
 
 public class EtatTortue3D extends EtatTortue{
 
@@ -16,7 +19,9 @@ public class EtatTortue3D extends EtatTortue{
 
         super(x, y);
         this.z = z;
-
+/**
+ * copie des vecteurs pour eviter une mdification
+ */
         this.H = H.clone();
         this.L = L.clone();
         this.U = U.clone();

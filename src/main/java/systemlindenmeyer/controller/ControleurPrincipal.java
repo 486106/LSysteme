@@ -35,9 +35,9 @@ public class ControleurPrincipal {
         this.panneauControle = panneauControle;
     }
 
-    // ===========================
-    // MÉTHODE PRINCIPALE
-    // ===========================
+    /**
+     * méthode dessiner(), méthode principale pour le dessin
+     */
    public void dessiner(String axiomeTexte,
                      double angle,
                      int iterations,
@@ -59,7 +59,9 @@ public class ControleurPrincipal {
              throw new RuntimeException("Dessin 3D annulé : trop de segments (" + nbSymboles + "). Réduisez les itérations.");
         }
 
-        // 3. Rendu
+        /**
+         * rendu graphique selon le mode d'affichage ( 2D ou 3D)
+         */
         if (mode3D) {
             dessiner3D(resultat, angle,modeSec);
         } else {
@@ -67,14 +69,16 @@ public class ControleurPrincipal {
         }
 
     } catch (RuntimeException e) {
-        // Affiche l'erreur à l'utilisateur au lieu de faire planter l'application
+        /**
+         *Affiche l'erreur à l'utilisateur au lieu de faire planter l'application
+         */
         afficherAlerte("Attention", e.getMessage());
     }
 }
 
-    // ===========================
-    // CONSTRUCTION SYSTEME
-    // ===========================
+    /**
+     * construction du system
+     */
     private LSysteme construireSysteme(String axiomeTexte,
                                        double angle,
                                        List<PanneauRegles.RegleUI> reglesUI) {
@@ -121,9 +125,9 @@ public class ControleurPrincipal {
         return systeme;
     }
 
-    // ===========================
-    // VERSION 2D STABLE
-    // ===========================
+    /**
+     * Mode d'affichage 2D
+     */
     private void dessiner2D(Symbole resultat, double angle) {
 
         GraphicsContext gc = canvas2D.getGraphicsContext2D();
@@ -136,6 +140,9 @@ public class ControleurPrincipal {
 
         double largeurUtile = canvas2D.getWidth() - 2 * MARGE_LATERALE;
         double hauteurUtile = canvas2D.getHeight() - MARGE_BAS - MARGE_HAUT;
+        /**
+         * Mesure de l'arbre avant le dessin pour éviter le débordement( version 2D)
+         */
 
         BoundingTortue tortueMesure =
                 new BoundingTortue(startX, startY, pasBase, angle);
@@ -159,9 +166,9 @@ public class ControleurPrincipal {
         resultat.interpreter(tortue);
     }
 
-    // ===========================
-    // VERSION 3D PROPRE
-    // ===========================
+    /**
+     * Mode d'affichage 3D
+     */
     private void dessiner3D(Symbole resultat, double angle, boolean modeSec) {
 
         visualiser3D.clear();
@@ -170,7 +177,9 @@ public class ControleurPrincipal {
 
         double pasBase = 10.0;
 
-        // ---------- 1️⃣ MESURE ----------
+        /**
+         * Mesure de l'arbre avant le dessin pour éviter le débordement( version 3D)
+         */
         BoundingTortue3D tortueMesure =
                 new BoundingTortue3D(0, 0, 0, pasBase, angle);
 
@@ -185,10 +194,14 @@ public class ControleurPrincipal {
         profondeur = Math.max(profondeur, 1);
 
         double tailleMax = Math.max(Math.max(largeur, hauteur), profondeur);
+        /**
+         * Limite de la taille de l'arbre
+         */
+        double scale = 400 / tailleMax;
 
-        double scale = 400 / tailleMax; // limite 3D stable
-
-        // ---------- 2️⃣ DESSIN ----------
+        /**
+         * Dessin suite a la mesure de l'arbre
+         */
         Tortue3D tortue = new Tortue3D(groupe);
 
         tortue.setAngleRotation(angle);
@@ -197,16 +210,17 @@ public class ControleurPrincipal {
         tortue.setAfficherFeuille(!sec);
         resultat.interpreter(tortue);
 
-        // ---------- 3️⃣ CENTRAGE ----------
+        /**
+         * Centrage de l'arbre pour une affichage stable
+         */
         groupe.setTranslateX(0);
-        //agroupe.setTranslateY(200);
         groupe.setTranslateY(0);
         groupe.setTranslateZ(0);
     }
 
-    // ===========================
-    // TORTUE DE MESURE (2D)
-    // ===========================
+     /**
+     * classe de mesure de l'arbre avant de dessiner( version 2D)
+     */
     public static class BoundingTortue implements Tortue {
 
         double x, y, direction;
@@ -273,8 +287,6 @@ public class ControleurPrincipal {
         }
         @Override
         public void demiTour() {}
-        /* @Override
-         public void feuille() {}*/
         @Override public void monter() {}
         @Override public void descendre() {}
         @Override public void roulerDroite() {}
@@ -283,6 +295,10 @@ public class ControleurPrincipal {
         @Override public void setLongueurPas(double longueur) { this.pas = longueur; }
         @Override public void reset() { pile.clear(); }
     }
+
+    /**
+     * classe de le mesure de l'arbre 3D avant dessin
+     */
     public static class BoundingTortue3D implements Tortue {
 
         double x, y, z;
@@ -330,7 +346,6 @@ public class ControleurPrincipal {
         }
         @Override
         public void avancerSansTracer() {
-    // Exactement la même logique que avancer() pour la mesure
             x += pas * H[0];
             y += pas * H[1];
             z += pas * H[2];
@@ -440,8 +455,6 @@ public class ControleurPrincipal {
         @Override
         public void roulerGauche() {}
 
-        /*@Override
-        public void feuille() {}*/
 
         @Override
         public void sauvegarderEtat() {

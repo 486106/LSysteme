@@ -47,7 +47,9 @@ public class PanneauVisualiser2D {
                 remplirFondBlanc();
             }
         });
-
+        /**
+         * Gestion des évènements suite aux actions du souris
+        */
         container.setOnScroll(e -> {
 
             double oldZoom = zoom;
@@ -88,7 +90,9 @@ public class PanneauVisualiser2D {
             }
         });
     }
-
+    /**
+     * Application des transformations
+     */
     private void appliquerTransformations() {
         groupe.setScaleX(zoom);
         groupe.setScaleY(zoom);
@@ -111,7 +115,9 @@ public class PanneauVisualiser2D {
         remplirFondBlanc();
         resetZoom();
     }
-
+    /**
+     * réinicialisation du canvas
+     */
     private void remplirFondBlanc() {
         var gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.WHITE);
