@@ -1,5 +1,6 @@
 name: Etoile3D
-axiom: F
-angle: 90.0
+axiom: FFA
+angle: 25.0
 
-F : F^F^F^F : 100
+A : [&FLB]/////[&FLB]/////[&FLB]
+B : &FL[//&&FLB]/////[//&&FLB]
