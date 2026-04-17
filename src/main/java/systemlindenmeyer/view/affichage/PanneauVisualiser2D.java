@@ -8,6 +8,10 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+/**
+ * Panneau d'affichage en 2D.
+ * Permet de dessiner un L-système et d'interagir avec (zoom, déplacement).
+ */
 public class PanneauVisualiser2D {
 
     private final Canvas canvas;
@@ -21,6 +25,10 @@ public class PanneauVisualiser2D {
     private double lastMouseX;
     private double lastMouseY;
 
+    /**
+     * Constructeur du panneau 2D.
+     * Initialise le canvas et met en place les interactions (zoom et déplacement).
+     */
     public PanneauVisualiser2D() {
 
         canvas = new Canvas(400, 400);
@@ -34,12 +42,14 @@ public class PanneauVisualiser2D {
             clip.setWidth(bounds.getWidth());
             clip.setHeight(bounds.getHeight());
         });
+
         DropShadow ombre = new DropShadow();
         ombre.setRadius(10);
         ombre.setOffsetX(3);
         ombre.setOffsetY(3);
         ombre.setColor(Color.rgb(0, 0, 0, 0.25));
         container.setEffect(ombre);
+
         container.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
                 canvas.widthProperty().bind(container.widthProperty().subtract(10));
@@ -47,9 +57,10 @@ public class PanneauVisualiser2D {
                 remplirFondBlanc();
             }
         });
+
         /**
-         * Gestion des évènements suite aux actions du souris
-        */
+         * Gestion du zoom avec la molette de la souris
+         */
         container.setOnScroll(e -> {
 
             double oldZoom = zoom;
@@ -67,6 +78,9 @@ public class PanneauVisualiser2D {
             appliquerTransformations();
         });
 
+        /**
+         * Début du déplacement avec clic gauche
+         */
         container.setOnMousePressed(e -> {
             if (e.getButton() == MouseButton.PRIMARY) {
                 lastMouseX = e.getSceneX();
@@ -74,6 +88,9 @@ public class PanneauVisualiser2D {
             }
         });
 
+        /**
+         * Déplacement du dessin en faisant glisser la souris
+         */
         container.setOnMouseDragged(e -> {
             if (e.getButton() == MouseButton.PRIMARY) {
 
@@ -90,8 +107,9 @@ public class PanneauVisualiser2D {
             }
         });
     }
+
     /**
-     * Application des transformations
+     * Applique les transformations (zoom et déplacement) au groupe.
      */
     private void appliquerTransformations() {
         groupe.setScaleX(zoom);
@@ -100,6 +118,9 @@ public class PanneauVisualiser2D {
         groupe.setTranslateY(offsetY);
     }
 
+    /**
+     * Réinitialise le zoom et la position.
+     */
     public void resetZoom() {
         zoom = 1.0;
         offsetX = 0;
@@ -107,16 +128,26 @@ public class PanneauVisualiser2D {
         appliquerTransformations();
     }
 
+    /**
+     * @return le canvas utilisé pour dessiner
+     */
     public Canvas getCanvas() { return canvas; }
 
+    /**
+     * @return le conteneur principal du panneau
+     */
     public StackPane getVue() { return container; }
 
+    /**
+     * Efface le dessin et remet le zoom à zéro.
+     */
     public void effacer() {
         remplirFondBlanc();
         resetZoom();
     }
+
     /**
-     * réinicialisation du canvas
+     * Remplit le canvas avec un fond blanc.
      */
     private void remplirFondBlanc() {
         var gc = canvas.getGraphicsContext2D();
