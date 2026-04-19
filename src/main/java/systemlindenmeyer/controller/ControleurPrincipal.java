@@ -19,15 +19,29 @@ import systemlindenmeyer.view.tortue.Tortue3D;
 
 import java.util.*;
 
+/**
+ * Contrôleur principal de l'application.
+ * Il gère la création du L-système et le lancement du rendu en 2D ou en 3D.
+ */
 public class ControleurPrincipal {
 
     private final Canvas canvas2D;
     private final PanneauVisualiser3D visualiser3D;
-    private  final PanneauControle panneauControle;
+    private final PanneauControle panneauControle;
+
     private static final double MARGE_BAS = 30;
     private static final double MARGE_HAUT = 20;
     private static final double MARGE_LATERALE = 20;
+
     private Boolean afficherFeuille = true;
+
+    /**
+     * Constructeur du contrôleur.
+     *
+     * @param canvas2D canvas utilisé pour le dessin en 2D
+     * @param visualiser3D panneau utilisé pour la 3D
+     * @param panneauControle panneau contenant les entrées utilisateur
+     */
     public ControleurPrincipal(Canvas canvas2D,
                                PanneauVisualiser3D visualiser3D, PanneauControle panneauControle) {
         this.canvas2D = canvas2D;
@@ -36,48 +50,49 @@ public class ControleurPrincipal {
     }
 
     /**
-     * méthode dessiner(), méthode principale pour le dessin
+     * Méthode principale pour lancer le dessin.
+     * Elle construit le système, le génère puis choisit le mode d'affichage.
      */
-   public void dessiner(String axiomeTexte,
-                     double angle,
-                     int iterations,
-                     List<PanneauRegles.RegleUI> reglesUI,
-                     boolean mode3D,boolean modeSec) {
-    try {
-        LSysteme systeme = construireSysteme(axiomeTexte, angle, reglesUI);
-        
-        Symbole resultat = systeme.generer(iterations);
+    public void dessiner(String axiomeTexte,
+                         double angle,
+                         int iterations,
+                         List<PanneauRegles.RegleUI> reglesUI,
+                         boolean mode3D,boolean modeSec) {
+        try {
+            LSysteme systeme = construireSysteme(axiomeTexte, angle, reglesUI);
 
-        int nbSymboles = 0;
-        if (resultat instanceof systemlindenmeyer.model.symbole.Sequence s) {
-            nbSymboles = s.getEnfants().size();
-        } else {
-            nbSymboles = 1;
+            Symbole resultat = systeme.generer(iterations);
+
+            int nbSymboles = 0;
+            if (resultat instanceof systemlindenmeyer.model.symbole.Sequence s) {
+                nbSymboles = s.getEnfants().size();
+            } else {
+                nbSymboles = 1;
+            }
+
+            if (mode3D && nbSymboles > 50000) {
+                throw new RuntimeException("Dessin 3D annulé : trop de segments (" + nbSymboles + "). Réduisez les itérations.");
+            }
+
+            /**
+             * Choix du mode d'affichage (2D ou 3D)
+             */
+            if (mode3D) {
+                dessiner3D(resultat, angle,modeSec);
+            } else {
+                dessiner2D(resultat, angle);
+            }
+
+        } catch (RuntimeException e) {
+            /**
+             * Affiche l'erreur à l'utilisateur sans arrêter l'application
+             */
+            afficherAlerte("Attention", e.getMessage());
         }
-
-        if (mode3D && nbSymboles > 50000) {
-             throw new RuntimeException("Dessin 3D annulé : trop de segments (" + nbSymboles + "). Réduisez les itérations.");
-        }
-
-        /**
-         * rendu graphique selon le mode d'affichage ( 2D ou 3D)
-         */
-        if (mode3D) {
-            dessiner3D(resultat, angle,modeSec);
-        } else {
-            dessiner2D(resultat, angle);
-        }
-
-    } catch (RuntimeException e) {
-        /**
-         *Affiche l'erreur à l'utilisateur au lieu de faire planter l'application
-         */
-        afficherAlerte("Attention", e.getMessage());
     }
-}
 
     /**
-     * construction du system
+     * Construit un L-système à partir des données saisies par l'utilisateur.
      */
     private LSysteme construireSysteme(String axiomeTexte,
                                        double angle,
@@ -126,7 +141,8 @@ public class ControleurPrincipal {
     }
 
     /**
-     * Mode d'affichage 2D
+     * Dessine le L-système en 2D.
+     * Une phase de mesure est faite avant pour adapter l'échelle.
      */
     private void dessiner2D(Symbole resultat, double angle) {
 
@@ -140,10 +156,10 @@ public class ControleurPrincipal {
 
         double largeurUtile = canvas2D.getWidth() - 2 * MARGE_LATERALE;
         double hauteurUtile = canvas2D.getHeight() - MARGE_BAS - MARGE_HAUT;
-        /**
-         * Mesure de l'arbre avant le dessin pour éviter le débordement( version 2D)
-         */
 
+        /**
+         * Mesure du dessin pour éviter qu'il dépasse de l'écran
+         */
         BoundingTortue tortueMesure =
                 new BoundingTortue(startX, startY, pasBase, angle);
 
@@ -167,7 +183,8 @@ public class ControleurPrincipal {
     }
 
     /**
-     * Mode d'affichage 3D
+     * Dessine le L-système en 3D.
+     * Une mesure est faite pour adapter la taille de l'affichage.
      */
     private void dessiner3D(Symbole resultat, double angle, boolean modeSec) {
 
@@ -178,7 +195,7 @@ public class ControleurPrincipal {
         double pasBase = 10.0;
 
         /**
-         * Mesure de l'arbre avant le dessin pour éviter le débordement( version 3D)
+         * Mesure du volume avant affichage
          */
         BoundingTortue3D tortueMesure =
                 new BoundingTortue3D(0, 0, 0, pasBase, angle);
@@ -194,13 +211,14 @@ public class ControleurPrincipal {
         profondeur = Math.max(profondeur, 1);
 
         double tailleMax = Math.max(Math.max(largeur, hauteur), profondeur);
+
         /**
-         * Limite de la taille de l'arbre
+         * Calcul de l'échelle
          */
         double scale = 400 / tailleMax;
 
         /**
-         * Dessin suite a la mesure de l'arbre
+         * Dessin réel après la mesure
          */
         Tortue3D tortue = new Tortue3D(groupe);
 
@@ -211,15 +229,15 @@ public class ControleurPrincipal {
         resultat.interpreter(tortue);
 
         /**
-         * Centrage de l'arbre pour une affichage stable
+         * Centrage du rendu
          */
         groupe.setTranslateX(0);
         groupe.setTranslateY(0);
         groupe.setTranslateZ(0);
     }
 
-     /**
-     * classe de mesure de l'arbre avant de dessiner( version 2D)
+    /**
+     * Tortue utilisée uniquement pour mesurer la taille du dessin en 2D.
      */
     public static class BoundingTortue implements Tortue {
 
@@ -255,6 +273,7 @@ public class ControleurPrincipal {
             minY = Math.min(minY, y);
             maxY = Math.max(maxY, y);
         }
+
         @Override
         public void avancerSansTracer() {
             double rad = Math.toRadians(direction);
@@ -285,8 +304,8 @@ public class ControleurPrincipal {
                 direction = e.getDirection();
             }
         }
-        @Override
-        public void demiTour() {}
+
+        @Override public void demiTour() {}
         @Override public void monter() {}
         @Override public void descendre() {}
         @Override public void roulerDroite() {}
@@ -297,7 +316,7 @@ public class ControleurPrincipal {
     }
 
     /**
-     * classe de le mesure de l'arbre 3D avant dessin
+     * Tortue utilisée pour mesurer le volume en 3D avant le dessin.
      */
     public static class BoundingTortue3D implements Tortue {
 
@@ -344,6 +363,7 @@ public class ControleurPrincipal {
             minZ = Math.min(minZ, z);
             maxZ = Math.max(maxZ, z);
         }
+
         @Override
         public void avancerSansTracer() {
             x += pas * H[0];
@@ -359,13 +379,14 @@ public class ControleurPrincipal {
             minZ = Math.min(minZ, z);
             maxZ = Math.max(maxZ, z);
         }
+
         @Override
         public void demiTour() {
-
             H[0] = -H[0];
             H[1] = -H[1];
             H[2] = -H[2];
         }
+
         @Override
         public void tournerDroite() {
 
@@ -450,15 +471,11 @@ public class ControleurPrincipal {
             U = U2;
         }
 
-        @Override
-        public void roulerDroite() {}
-        @Override
-        public void roulerGauche() {}
-
+        @Override public void roulerDroite() {}
+        @Override public void roulerGauche() {}
 
         @Override
         public void sauvegarderEtat() {
-
             pile.push(new double[][]{
                     {x,y,z},
                     H.clone(),
@@ -489,11 +506,14 @@ public class ControleurPrincipal {
         @Override public void reset(){ pile.clear(); }
     }
 
+    /**
+     * Affiche une fenêtre d'alerte.
+     */
     private void afficherAlerte(String titre, String message) {
-    javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
-    alert.setTitle(titre);
-    alert.setHeaderText(null);
-    alert.setContentText(message);
-    alert.showAndWait();
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+        alert.setTitle(titre);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

@@ -19,12 +19,23 @@ import systemlindenmeyer.model.regle.Regle;
 import systemlindenmeyer.model.regle.RegleSimple;
 import systemlindenmeyer.model.regle.RegleStochastique;
 
+/**
+ * Classe principale de l'application.
+ * Elle sert à afficher l'interface graphique et à gérer les actions de l'utilisateur
+ * (dessin, effacement, chargement de fichier, etc.).
+ */
 public class FenetrePrincipale extends Application {
 
     private final PanneauControle panneauControle = new PanneauControle();
     private final PanneauVisualiser2D panneauVisualiser2D = new PanneauVisualiser2D();
     private final PanneauVisualiser3D panneauVisualiser3D = new PanneauVisualiser3D();
 
+    /**
+     * Méthode appelée au démarrage de l'application JavaFX.
+     * Elle initialise toute l'interface et les événements.
+     *
+     * @param stage la fenêtre principale
+     */
     @Override
     public void start(Stage stage) {
 
@@ -62,10 +73,12 @@ public class FenetrePrincipale extends Application {
         ControleurPrincipal controleur =
                 new ControleurPrincipal(
                         panneauVisualiser2D.getCanvas(),
-                        panneauVisualiser3D,panneauControle
+                        panneauVisualiser3D, panneauControle
                 );
+
         /**
-         * gestion des evenements au click du souris
+         * Bouton "Dessiner".
+         * Lance le dessin du L-système avec les valeurs saisies.
          */
         panneauControle.getDessiner().setOnAction(e -> {
             try {
@@ -80,25 +93,32 @@ public class FenetrePrincipale extends Application {
                     panneauVisualiser2D.resetZoom();
                 }
 
-
                 controleur.dessiner(
                         panneauControle.getAxiom().getText(),
                         Double.parseDouble(panneauControle.getAngle().getText()),
                         panneauControle.getIterations().getValue(),
                         panneauControle.getRegles().getRegles(),
-                        mode3D,modeSec
+                        mode3D, modeSec
                 );
 
             } catch (Exception ex) {
                 new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
             }
         });
+
+        /**
+         * Bouton "Effacer".
+         * Permet de vider l'affichage et de remettre les champs à zéro.
+         */
         panneauControle.getEffacer().setOnAction(e -> {
             panneauVisualiser2D.effacer();
             panneauVisualiser3D.clear();
             panneauControle.reset();
         });
 
+        /**
+         * Bouton pour réinitialiser le zoom en 2D.
+         */
         panneauControle.getResetZoom().setOnAction(e ->
                 panneauVisualiser2D.resetZoom()
         );
@@ -117,91 +137,102 @@ public class FenetrePrincipale extends Application {
 
         Platform.runLater(root::requestLayout);
 
-
-
-
-    panneauControle.getChargerFichier().setOnAction(e -> {
-    FileChooser fileChooser = new FileChooser();
-    fileChooser.setTitle("Charger un L-système");
-    fileChooser.getExtensionFilters().add(
-        new FileChooser.ExtensionFilter("Fichiers L-System", "*.lsys", "*.txt")
-    );
-    
-    File fichier = fileChooser.showOpenDialog(stage);
-    if (fichier != null) {
-        try {
-            /**
-             * Utilisation de l'analyseur existant
-             */
-            AnalyseurLSysteme analyseur = new AnalyseurLSysteme();
-            LSysteme systeme = analyseur.analyserFichier(fichier.getAbsolutePath());
-
-            /**
-             * Mis a jour de l'interface avec les données du fichier
-             */
-            mettreAJourInterfaceDepuisSysteme(systeme);
-
-            /**
-             * afficher le nom du fichier chargé
-             */
-            panneauControle.getFichierCharge().setText("✓ " + fichier.getName());
-            panneauControle.getFichierCharge().setStyle("-fx-text-fill: green;");
-
-            /**
-             * Dessin automatique après chargement des fichiers
-             */
-            boolean mode3D = panneauControle.getChoix3D().isSelected();
-            boolean modeSec = panneauControle.getModeSec().isSelected();
-            controleur.dessiner(
-                panneauControle.getAxiom().getText(),
-                Double.parseDouble(panneauControle.getAngle().getText()),
-                panneauControle.getIterations().getValue(),
-                panneauControle.getRegles().getRegles(),mode3D,modeSec
+        /**
+         * Bouton pour charger un fichier contenant un L-système.
+         * Met à jour l'interface puis lance automatiquement le dessin.
+         */
+        panneauControle.getChargerFichier().setOnAction(e -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Charger un L-système");
+            fileChooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("Fichiers L-System", "*.lsys", "*.txt")
             );
-            
-        } catch (Exception ex) {
-            new Alert(Alert.AlertType.ERROR, 
-                "Erreur lors du chargement : " + ex.getMessage()).showAndWait();
-            panneauControle.getFichierCharge().setText("✗ Erreur de chargement");
-            panneauControle.getFichierCharge().setStyle("-fx-text-fill: red;");
-        }
+
+            File fichier = fileChooser.showOpenDialog(stage);
+            if (fichier != null) {
+                try {
+                    /**
+                     * Analyse du fichier pour récupérer le L-système
+                     */
+                    AnalyseurLSysteme analyseur = new AnalyseurLSysteme();
+                    LSysteme systeme = analyseur.analyserFichier(fichier.getAbsolutePath());
+
+                    /**
+                     * Mise à jour de l'interface avec les données récupérées
+                     */
+                    mettreAJourInterfaceDepuisSysteme(systeme);
+
+                    /**
+                     * Affichage du nom du fichier chargé
+                     */
+                    panneauControle.getFichierCharge().setText("✓ " + fichier.getName());
+                    panneauControle.getFichierCharge().setStyle("-fx-text-fill: green;");
+
+                    /**
+                     * Lancement automatique du dessin
+                     */
+                    boolean mode3D = panneauControle.getChoix3D().isSelected();
+                    boolean modeSec = panneauControle.getModeSec().isSelected();
+                    controleur.dessiner(
+                            panneauControle.getAxiom().getText(),
+                            Double.parseDouble(panneauControle.getAngle().getText()),
+                            panneauControle.getIterations().getValue(),
+                            panneauControle.getRegles().getRegles(),
+                            mode3D, modeSec
+                    );
+
+                } catch (Exception ex) {
+                    new Alert(Alert.AlertType.ERROR,
+                            "Erreur lors du chargement : " + ex.getMessage()).showAndWait();
+                    panneauControle.getFichierCharge().setText("✗ Erreur de chargement");
+                    panneauControle.getFichierCharge().setStyle("-fx-text-fill: red;");
+                }
+            }
+        });
     }
-});
-    }
+
     /**
-     *  mise a jour de l'interface utilisateur
+     * Met à jour les champs de l'interface à partir d'un L-système chargé.
+     *
+     * @param systeme le L-système récupéré depuis le fichier
      */
     private void mettreAJourInterfaceDepuisSysteme(LSysteme systeme) {
 
         panneauControle.getAxiom().setText(systeme.getAxiom().toString());
-    
 
         panneauControle.getAngle().setText(String.valueOf(systeme.getAngle()));
-    
+
         panneauControle.getIterations().getValueFactory().setValue(4);
 
         /**
-         *  On change le type pour stocker {Regle, Proba}
+         * Transformation des règles pour les afficher dans l'interface
          */
         List<String[]> reglesPourUI = new ArrayList<>();
-    Map<Character, List<Regle>> reglesMap = systeme.getRegles();
+        Map<Character, List<Regle>> reglesMap = systeme.getRegles();
 
-    for (List<Regle> liste : reglesMap.values()) {
-        for (Regle r : liste) {
-            if (r instanceof RegleSimple) {
-                reglesPourUI.add(new String[]{r.getPredecesseur() + ":" + r.getSuccesseur(), "100"});
-            } else if (r instanceof RegleStochastique rs) {
-                for (var opt : rs.getOptions()) {
-                    reglesPourUI.add(new String[]{
-                        rs.getPredecesseur() + ":" + opt.getProduction().toString(),
-                        String.valueOf(opt.getProbabilite() * 100)
-                    });
+        for (List<Regle> liste : reglesMap.values()) {
+            for (Regle r : liste) {
+                if (r instanceof RegleSimple) {
+                    reglesPourUI.add(new String[]{r.getPredecesseur() + ":" + r.getSuccesseur(), "100"});
+                } else if (r instanceof RegleStochastique rs) {
+                    for (var opt : rs.getOptions()) {
+                        reglesPourUI.add(new String[]{
+                                rs.getPredecesseur() + ":" + opt.getProduction().toString(),
+                                String.valueOf(opt.getProbabilite() * 100)
+                        });
+                    }
                 }
             }
         }
+
+        panneauControle.getRegles().chargerReglesV2(reglesPourUI);
     }
-    panneauControle.getRegles().chargerReglesV2(reglesPourUI);
-    }
+
+    /**
+     * Point d'entrée de l'application.
+     *
+     * @param args arguments de la ligne de commande
+     */
     public static void main(String[] args) {
         launch();
     }

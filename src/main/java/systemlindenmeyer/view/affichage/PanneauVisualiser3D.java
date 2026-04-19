@@ -6,10 +6,14 @@ import javafx.scene.paint.Color;
 import javafx.scene.transform.Rotate;
 import javafx.scene.PerspectiveCamera;
 
+/**
+ * Panneau d'affichage en 3D.
+ * Permet de visualiser le L-système avec rotation, déplacement et zoom.
+ */
 public class PanneauVisualiser3D {
 
     /**
-     * les attributs
+     * Les éléments principaux de la scène 3D
      */
     private final StackPane root;
     private final Group groupePlante;
@@ -18,22 +22,32 @@ public class PanneauVisualiser3D {
 
     private double mouseRotateStartX, mouseRotateStartY;
     private double mouseDragStartX, mouseDragStartY;
-    private  Boolean afficherFeuilles=true;
-    private final PanneauControle panneauControle;
+
+    private Boolean afficherFeuilles = true;
+
     private final Rotate rotateX;
     private final Rotate rotateY;
 
     private final PointLight sun;
     private final AmbientLight ambient;
 
+    /**
+     * Constructeur du panneau 3D.
+     * Initialise la scène, la caméra, les lumières et les interactions.
+     */
     public PanneauVisualiser3D() {
         Group monde = new Group();
         groupePlante = new Group();
-        panneauControle=new PanneauControle();
-        // Fond neutre (gris clair ou blanc selon préférence, ici gris pour voir les volumes)
+
+        /**
+         * Création de la scène 3D avec un fond gris
+         */
         subScene = new SubScene(monde, 800, 600, true, SceneAntialiasing.BALANCED);
         subScene.setFill(Color.LIGHTGRAY);
 
+        /**
+         * Configuration de la caméra
+         */
         camera = new PerspectiveCamera(true);
         camera.setNearClip(0.1);
         camera.setFarClip(10000);
@@ -41,12 +55,12 @@ public class PanneauVisualiser3D {
         subScene.setCamera(camera);
 
         /**
-         * sol à la position 0
+         * Position du sol (origine)
          */
         double niveauSol = 0;
 
         /**
-         * Lumière Principale
+         * Lumière principale
          */
         sun = new PointLight(Color.WHITE);
         sun.setTranslateX(-500);
@@ -54,7 +68,7 @@ public class PanneauVisualiser3D {
         sun.setTranslateZ(-500);
 
         /**
-         * lumière ambiante pour éviter les zones totalement noires
+         * Lumière ambiante pour éviter les zones trop sombres
          */
         ambient = new AmbientLight(Color.rgb(150, 150, 150));
 
@@ -65,7 +79,7 @@ public class PanneauVisualiser3D {
         subScene.heightProperty().bind(root.heightProperty());
 
         /**
-         * Transformations pour la rotation à la souris
+         * Rotation du modèle avec la souris
          */
         rotateX = new Rotate(0, 0, niveauSol, 0, Rotate.X_AXIS);
         rotateY = new Rotate(0, 0, niveauSol, 0, Rotate.Y_AXIS);
@@ -74,8 +88,11 @@ public class PanneauVisualiser3D {
         activerSouris();
         activerZoom();
     }
+
     /**
-     * Gestion des evenement au souris
+     * Gère les interactions avec la souris :
+     * - clic gauche : rotation
+     * - clic droit : déplacement
      */
     private void activerSouris() {
         root.setOnMousePressed(e -> {
@@ -114,21 +131,47 @@ public class PanneauVisualiser3D {
         });
     }
 
+    /**
+     * Gère le zoom avec la molette de la souris.
+     */
     private void activerZoom() {
         root.setOnScroll(e -> {
             double delta = e.getDeltaY();
             double zoomSpeed = 2;
             double newZ = camera.getTranslateZ() + (delta * zoomSpeed);
+
             newZ = Math.max(-5000, Math.min(-100, newZ));
             camera.setTranslateZ(newZ);
         });
     }
 
+    /**
+     * Indique si les feuilles doivent être affichées.
+     *
+     * @return true si les feuilles sont visibles
+     */
     public Boolean getAfficherFeuilles() {
         return afficherFeuilles;
     }
 
-    public Group getGroupe3D() { return groupePlante; }
-    public StackPane getVue() { return root; }
-    public void clear() { groupePlante.getChildren().clear(); }
+    /**
+     * @return le groupe contenant les objets 3D
+     */
+    public Group getGroupe3D() {
+        return groupePlante;
+    }
+
+    /**
+     * @return la vue principale du panneau
+     */
+    public StackPane getVue() {
+        return root;
+    }
+
+    /**
+     * Supprime tous les éléments affichés.
+     */
+    public void clear() {
+        groupePlante.getChildren().clear();
+    }
 }

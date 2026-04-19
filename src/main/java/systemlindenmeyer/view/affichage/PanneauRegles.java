@@ -10,18 +10,40 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.*;
 
+/**
+ * Panneau permettant de gérer les règles du L-système.
+ * L'utilisateur peut ajouter, modifier ou supprimer des règles,
+ * ainsi que définir un pourcentage pour chacune.
+ */
 public class PanneauRegles {
 
+    /**
+     * Classe qui représente une règle avec son pourcentage.
+     */
     public static class RegleUI {
         public final String regle;
         public final double pourcentage;
-        public RegleUI(String r, double p) { regle = r; pourcentage = p; }
+
+        /**
+         * Constructeur d'une règle.
+         *
+         * @param r texte de la règle
+         * @param p pourcentage associé
+         */
+        public RegleUI(String r, double p) {
+            regle = r;
+            pourcentage = p;
+        }
     }
 
     private final VBox root = new VBox(8);
     private final VBox liste = new VBox(6);
     private final Button ajouter = new Button("+ Ajouter règle");
 
+    /**
+     * Constructeur du panneau des règles.
+     * Initialise l'interface et ajoute une première ligne.
+     */
     public PanneauRegles() {
         root.setPadding(new Insets(5));
         root.getStyleClass().add("rules-panel");
@@ -33,11 +55,16 @@ public class PanneauRegles {
         root.getChildren().addAll(liste, ajouter);
     }
 
-   private void ajouterLigne(boolean supprimable) {
-    TextField r = new TextField();
-    r.setPromptText("F : FF");
-    r.setPrefWidth(180);
-    r.getStyleClass().add("rule-field");
+    /**
+     * Ajoute une ligne pour saisir une règle.
+     *
+     * @param supprimable indique si la ligne peut être supprimée
+     */
+    private void ajouterLigne(boolean supprimable) {
+        TextField r = new TextField();
+        r.setPromptText("F : FF");
+        r.setPrefWidth(180);
+        r.getStyleClass().add("rule-field");
 
     TextField p = new TextField();
     p.setPromptText("%");
@@ -113,6 +140,13 @@ public class PanneauRegles {
         liste.getChildren().clear();
         ajouterLigne(false);
     }
+
+    /**
+     * Charge une liste de règles simples dans l'interface.
+     * Les pourcentages sont répartis automatiquement.
+     *
+     * @param regles liste des règles sous forme de texte
+     */
     public void chargerRegles(List<String> regles) {
 
         liste.getChildren().clear();
@@ -134,15 +168,21 @@ public class PanneauRegles {
             champPourcent.setText(String.valueOf(pourcentage));
         }
     }
+
     /**
-     * Liste de string{Regles,Proba} mais chaque liste comme un tableau
+     * Charge des règles avec leurs pourcentages (règles stochastiques).
+     *
+     * @param reglesInfo liste contenant {règle, pourcentage}
      */
     public void chargerReglesV2(List<String[]> reglesInfo) {
         liste.getChildren().clear();
+
         for (int i = 0; i < reglesInfo.size(); i++) {
-            ajouterLigne(i != 0); 
-            HBox ligne = (HBox) liste.getChildren().get(liste.getChildren().size() - 1);
-        
+            ajouterLigne(i != 0);
+
+            HBox ligne = (HBox) liste.getChildren()
+                    .get(liste.getChildren().size() - 1);
+
             TextField champRegle = (TextField) ligne.getChildren().get(0);
             TextField champPourcent = (TextField) ligne.getChildren().get(1);
 
@@ -150,6 +190,4 @@ public class PanneauRegles {
             champPourcent.setText(reglesInfo.get(i)[1]);
         }
     }
-
-
 }
