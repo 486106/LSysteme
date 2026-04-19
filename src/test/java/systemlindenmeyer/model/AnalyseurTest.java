@@ -6,7 +6,7 @@ import java.util.List;
 
 public class AnalyseurTest {
     @Test
-    void testChargementReglesMultiples() {
+    public void testChargementReglesMultiples() {
         AnalyseurLSysteme parser = new AnalyseurLSysteme();
         // Simulation d'un fichier avec deux symboles différents à 100% chacun
         assertDoesNotThrow(() -> {

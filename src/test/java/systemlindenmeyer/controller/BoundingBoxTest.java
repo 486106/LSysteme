@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class BoundingBoxTest {
 
     @Test
-    void testBoundingBox2D() {
+    public void testBoundingBox2D() {
         // Test d'un déplacement simple : avance de 10
         ControleurPrincipal.BoundingTortue tortue = new ControleurPrincipal.BoundingTortue(0, 0, 10, 90);
         tortue.avancer(); 

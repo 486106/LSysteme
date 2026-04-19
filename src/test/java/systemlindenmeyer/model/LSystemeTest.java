@@ -8,7 +8,7 @@ import systemlindenmeyer.model.regle.RegleSimple;
 public class LSystemeTest {
 
     @Test
-    void testGenerationSimple() {
+    public void testGenerationSimple() {
         FabriquesSymboles fabrique = FabriquesSymboles.getInstance();
         Symbole axiome = fabrique.creerSequenceDepuisTexte("F");
         LSysteme lsys = new LSysteme("Test", axiome, 90.0);
@@ -19,7 +19,7 @@ public class LSystemeTest {
     }
 
     @Test
-    void testTimeoutSecurite() {
+    public void testTimeoutSecurite() {
         FabriquesSymboles fabrique = FabriquesSymboles.getInstance();
         Symbole axiome = fabrique.creerSequenceDepuisTexte("F");
         LSysteme lsys = new LSysteme("Stress", axiome, 90.0);
@@ -30,7 +30,7 @@ public class LSystemeTest {
     }
 
     @Test
-    void testCalculIteration() {
+    public void testCalculIteration() {
         FabriquesSymboles fab = FabriquesSymboles.getInstance();
         LSysteme lsys = new LSysteme("Test", fab.creerSequenceDepuisTexte("F"), 90.0);
         lsys.ajouterRegle(new RegleSimple('F', fab.creerSequenceDepuisTexte("FF")));

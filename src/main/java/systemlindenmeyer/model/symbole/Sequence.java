@@ -69,8 +69,8 @@ public class Sequence implements Symbole
      * On parcourt chaque symbole de la liste Enfants
      * Chaque symbole retourne une Sequence
      * ajouter tous les symboles de cette Sequence dans la nouvelle
-     * @param un contexte
-     * @return un symbole
+     * @param contexte
+     * @return symbole
      */
     @Override
        public Symbole developper(Contexte contexte) {

@@ -8,7 +8,7 @@ import systemlindenmeyer.model.symbole.Symbole;
 public class RegleTest {
 
     @Test
-    void testRegleStochastiqueProbabilite() {
+    public void testRegleStochastiqueProbabilite() {
         FabriquesSymboles fabrique = FabriquesSymboles.getInstance();
         Symbole s1 = fabrique.creerSequenceDepuisTexte("A");
         RegleStochastique regle = new RegleStochastique('F', s1, 1.0); // 100% chance
