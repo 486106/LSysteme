@@ -1,28 +1,29 @@
-*.class
+
+# Maven build
 target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
+# Compiled class files
+*.class
+
+# IDE files
+.idea/
 *.iml
+*.iws
 *.ipr
 
-### Eclipse ###
+# Eclipse
 .apt_generated
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
 .sts4-cache
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -32,8 +33,22 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+# VS Code
 .vscode/
 
-### Mac OS ###
+# OS files
 .DS_Store
+Thumbs.db
+
+# Logs, temp files
+*.log
+temp-src/
+sources.txt
+
+# JavaFX / other generated files
+*.javadoc/
+### IntelliJ IDEA ###
+.idea/*
+!.idea/runConfigurations/
+!.idea/misc.xml
+!.idea/modules.xml

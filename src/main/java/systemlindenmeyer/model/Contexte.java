@@ -44,7 +44,7 @@ public class Contexte
     /**
      * Retourner le symbole à la position actuelle
      * size() récupérer la taille de la liste ( si c'était un tableau, çà serait length)
-     * si position < taille de la liste
+     * si position &lt; taille de la liste
           retourner symboles[position]
         sinon
             retourner null
@@ -75,7 +75,7 @@ public class Contexte
        si aucune règle → retourner null
        si une seule règle → retourner celle-ci
        si plusieurs règles → choisir (stochastique / contextuelle)
-     * @param un caractère
+     * @param c caractère recherché
      * @return une règle
      */
     public List<Regle> obtenirRegle(char c)
