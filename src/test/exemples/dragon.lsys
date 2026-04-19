@@ -2,4 +2,4 @@ name: DragonCurve
 axiom: F
 angle: 22.5
 
-F : F[&F][^F][/F][*F] : 100
+F : F[&F][^F][/F][\\F] : 100

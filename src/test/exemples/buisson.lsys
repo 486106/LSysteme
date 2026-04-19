@@ -2,7 +2,7 @@ name: ArbreStochastique
 axiom: P
 angle: 18.0
 
-P : I[+P][-P][^P][&P]L
-I : FS
-S : S
-L : [///&&F^F]
+P : I[+P][-P][^P][&P]L : 100
+I : FS : 100
+S : S : 100
+L : [///&&F^F] : 100

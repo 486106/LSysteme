@@ -2,5 +2,5 @@ name: Etoile3D
 axiom: FFA
 angle: 25.0
 
-A : [&FLB]/////[&FLB]/////[&FLB]
-B : &FL[//&&FLB]/////[//&&FLB]
+A : [&FLB]/////[&FLB]/////[&FLB] : 100
+B : &FL[//&&FLB]/////[//&&FLB] : 100

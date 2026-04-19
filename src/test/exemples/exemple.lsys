@@ -3,7 +3,7 @@ name: ArbreStochastique
 axiom: FFF[+&A][^/-A]
 angle: 25.7
 
-F : FF : 0
+F : FF : 100
 A : F[+&F]///[^&F]A : 40
 A : F[^/F]///[&F]A : 40
 A : F[|F]A : 20

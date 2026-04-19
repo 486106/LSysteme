@@ -1,0 +1,7 @@
+name: Monopodial_3D
+axiom: F
+angle: 22.5
+
+# Chaque segment F devient un segment suivi de 3 branches réparties par roulis (/)
+# On utilise & pour incliner les branches vers l'extérieur
+F : F[&F]///[&F]///[&F] : 100

@@ -8,6 +8,7 @@ import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.*;
 
 public class PanneauRegles {
 
@@ -63,51 +64,51 @@ public class PanneauRegles {
 }
     public VBox getVue() { return root; }
  
-    public List<RegleUI> getRegles() {
-    List<RegleUI> res = new ArrayList<>();
-    double somme = 0;
+    public List<RegleUI> getRegles() 
+    {
+        List<RegleUI> res = new ArrayList<>();
+        // Utilisation d'une Map pour grouper les sommes par symbole
+        Map<Character, Double> sommesParSymbole = new HashMap<>();
 
-    for (var n : liste.getChildren()) {
-        HBox l = (HBox) n;
+        for (var n : liste.getChildren()) {
+            HBox l = (HBox) n;
+            String regleTexte = ((TextField) l.getChildren().get(0)).getText().trim();
+            if (regleTexte.isEmpty()) continue;
 
-        /**
-         * Reuperer la règles
-         */
-        String regleTexte = ((TextField) l.getChildren().get(0)).getText();
+            // On récupère le précurseur (le premier caractère avant le ':')
+            char precurseur = regleTexte.split(":")[0].trim().charAt(0);
 
-        /**
-         * Récuperer le pourcentage
-         */
-        TextField champPourcent = (TextField) l.getChildren().get(1);
-        String pourcentTexte = champPourcent.getText();
-        
-        double pourcentage;
+            TextField champPourcent = (TextField) l.getChildren().get(1);
+            String pourcentTexte = champPourcent.getText();
+            
+            double pourcentage;
+            if (pourcentTexte == null || pourcentTexte.trim().isEmpty()) {
+                pourcentage = 100.0;
+                champPourcent.setText("100");
+            } else {
+                pourcentage = Double.parseDouble(pourcentTexte);
+            }
+            
+            // On accumule la somme pour CE symbole précis
+            sommesParSymbole.put(precurseur, sommesParSymbole.getOrDefault(precurseur, 0.0) + pourcentage);
+            res.add(new RegleUI(regleTexte, pourcentage));
+        }
 
-        /**
-         * Pourcentage = 100% si champ vide
-         */
-        if (pourcentTexte == null || pourcentTexte.trim().isEmpty()) {
-            pourcentage = 100.0;
-            champPourcent.setText("100");
-        } else {
-            pourcentage = Double.parseDouble(pourcentTexte);
+        // Validation : on vérifie chaque groupe
+        for (Map.Entry<Character, Double> entry : sommesParSymbole.entrySet()) {
+            double total = entry.getValue();
+            // Si on a plusieurs règles pour le même symbole, ça doit faire 100%
+            // Si on n'en a qu'une, on met 100% par défaut
+            if (Math.abs(total - 100.0) > 0.1) {
+                throw new IllegalArgumentException(
+                    "La somme pour '" + entry.getKey() + "' doit être 100% (actuelle: " + total + "%)"
+                );
+            }
         }
         
-        somme += pourcentage;
-        res.add(new RegleUI(regleTexte, pourcentage));
+        return res;
     }
 
-        /**
-         * Validation de la somme des pourcentages des règles
-         */
-    if (res.size() > 1 && Math.abs(somme - 100) > 0.01) {
-        throw new IllegalArgumentException(
-            "La somme des pourcentages doit être 100% (actuelle: " + somme + "%)"
-        );
-    }
-    
-    return res;
-}
     public void clearAll() {
         liste.getChildren().clear();
         ajouterLigne(false);

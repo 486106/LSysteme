@@ -1,6 +1,7 @@
-name: PlanteElancé
+name: Buisson_Explosion
 axiom: F
 angle: 22.5
 
-F : FF 
-X : F-[[X]+X]+F[+FX]-X : 100
+# Règle de croissance : F devient un segment avec 4 branches 
+# réparties dans l'espace (Z-axis et X-axis)
+F : FF+[+F-&F]^[+F-&F]\\[/F&F] : 100

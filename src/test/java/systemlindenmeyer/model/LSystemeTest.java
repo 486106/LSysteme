@@ -28,4 +28,14 @@ public class LSystemeTest {
         // On teste une itération trop grande pour forcer le timeout (3s)
         assertThrows(RuntimeException.class, () -> lsys.generer(50));
     }
+
+    @Test
+    void testCalculIteration() {
+        FabriquesSymboles fab = FabriquesSymboles.getInstance();
+        LSysteme lsys = new LSysteme("Test", fab.creerSequenceDepuisTexte("F"), 90.0);
+        lsys.ajouterRegle(new RegleSimple('F', fab.creerSequenceDepuisTexte("FF")));
+        
+        Symbole result = lsys.generer(3); // F -> FF -> FFFF -> FFFFFFFF (8)
+        assertEquals(8, result.toString().trim().length());
+    }
 }
