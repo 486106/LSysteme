@@ -7,6 +7,8 @@ module systemlindenmeyer {
     exports systemlindenmeyer.view.tortue;
     exports systemlindenmeyer.controller;
     exports systemlindenmeyer.model;
+    exports systemlindenmeyer.model.symbole;
+    exports systemlindenmeyer.model.regle;
 }
 
 

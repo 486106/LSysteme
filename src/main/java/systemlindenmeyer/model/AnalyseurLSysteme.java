@@ -11,7 +11,10 @@ import systemlindenmeyer.model.regle.RegleSimple;
 import systemlindenmeyer.model.regle.RegleStochastique;
 import systemlindenmeyer.model.symbole.Symbole;
 
-
+/**
+ * Analyseur pour traiter les chaînes du système Lindenmayer.
+ * Cette classe parse et valide les règles et symboles d'un axiome.
+ */
 public class AnalyseurLSysteme {
     private FabriquesSymboles fabrique;
 

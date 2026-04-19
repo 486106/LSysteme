@@ -9,6 +9,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+
+/**
+ * Représente un système de Lindenmayer.
+ * Permet de générer et interpréter des structures fractales
+ * à partir d’un axiome et de règles de production.
+ */
 public class LSysteme {
     private String nom;
     private Symbole axiom;
